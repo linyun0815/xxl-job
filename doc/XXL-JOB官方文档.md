@@ -966,14 +966,14 @@ xxl.job.logretentiondays=30
 
 #### 其他：Docker 镜像方式搭建调度中心：
 
-- 下载镜像
+- 构建镜像（本定制版统一使用源码构建，不使用官方镜像）
 
 ```
 /**
-* Docker地址：https://hub.docker.com/r/xuxueli/xxl-job-admin/     
-* 建议指定版本号拉取镜像；
+* 在项目根目录执行；镜像名固定为 full-xxl-job-admin:3.5.0
 */ 
-docker pull xuxueli/xxl-job-admin:{指定版本}
+mvn -pl xxl-job-admin -am -Dmaven.test.skip=true package
+docker build -t full-xxl-job-admin:3.5.0 ./xxl-job-admin
 ```
 
 - 创建容器并运行
@@ -986,11 +986,11 @@ docker pull xuxueli/xxl-job-admin:{指定版本}
 * 如需自定义 “日志文件目录”，可通过 "-e LOG_HOME" 指定，参数格式: -e LOG_HOME=/data/applogs
 */
 docker run -d \
--e PARAMS="--spring.datasource.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai" \
+-e PARAMS="--spring.datasource.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai" \
 -p 8080:8080 \
 -v /tmp:/data/applogs \
 --name xxl-job-admin \
-xuxueli/xxl-job-admin:{指定版本}
+full-xxl-job-admin:3.5.0
 ```
 
 
@@ -1833,7 +1833,7 @@ mvn clean package
 /**
 * build docker image
 */ 
-docker build -t xuxueli/xxl-job-admin:{指定版本} ./xxl-job-admin
+docker build -t full-xxl-job-admin:3.5.0 ./xxl-job-admin
 
 /**
 * 如需自定义 “项目配置文件” 中配置项，比如 mysql 配置，可通过 "-e PARAMS" 指定，参数格式: -e PARAMS="--key=value --key2=value2"；
@@ -1842,11 +1842,11 @@ docker build -t xuxueli/xxl-job-admin:{指定版本} ./xxl-job-admin
 * 如需自定义 “日志文件目录”，可通过 "-e LOG_HOME" 指定，参数格式: -e LOG_HOME=/data/applogs
 */
 docker run -d \
--e PARAMS="--spring.datasource.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai" \
+-e PARAMS="--spring.datasource.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai" \
 -p 8080:8080 \
 -v /tmp:/data/applogs \
 --name xxl-job-admin \
-xuxueli/xxl-job-admin:{指定版本}
+full-xxl-job-admin:3.5.0
 ```
 
 ### 5.20 避免任务重复执行

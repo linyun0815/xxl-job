@@ -30,9 +30,8 @@ services:
       - xxl-job-network
 
   xxl-job-admin:
-    # 4、本地Build设置，如果期望使用推动DockerHub的镜像，可以注释当前启用的image、build配置，并启用如下设置版本的image配置；
-    #image: xuxueli/xxl-job-admin:{version}
-    image: xuxueli/xxl-job-admin:local
+    # 4、统一使用本地源码构建的镜像 full-xxl-job-admin:3.5.0（不使用官方 DockerHub 镜像）
+    image: full-xxl-job-admin:3.5.0
     build:
       context: ../xxl-job-admin
       dockerfile: Dockerfile
