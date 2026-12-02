@@ -125,6 +125,7 @@ public class XxlJobHelper {
     // ---------------------- tool for log ----------------------
 
     private static final Logger logger = LoggerFactory.getLogger("xxl-job logger");
+    private static final StackWalker STACK_WALKER = StackWalker.getInstance();
 
     /**
      * append log with pattern
@@ -142,7 +143,8 @@ public class XxlJobHelper {
             appendLog = MessageFormat.format(appendLogPattern, appendLogArguments);
         }*/
 
-        StackTraceElement callInfo = new Throwable().getStackTrace()[1];
+        StackTraceElement callInfo = STACK_WALKER.walk(frames ->
+                frames.skip(1).map(StackWalker.StackFrame::toStackTraceElement).findFirst().orElse(null));
         return logDetail(callInfo, appendLog);
     }
 
@@ -158,7 +160,8 @@ public class XxlJobHelper {
         e.printStackTrace(new PrintWriter(stringWriter));
         String appendLog = stringWriter.toString();
 
-        StackTraceElement callInfo = new Throwable().getStackTrace()[1];
+        StackTraceElement callInfo = STACK_WALKER.walk(frames ->
+                frames.skip(1).map(StackWalker.StackFrame::toStackTraceElement).findFirst().orElse(null));
         return logDetail(callInfo, appendLog);
     }
 
@@ -172,6 +175,9 @@ public class XxlJobHelper {
         XxlJobContext xxlJobContext = XxlJobContext.getXxlJobContext();
         if (xxlJobContext == null) {
             return false;
+        }
+        if (callInfo == null) {
+            callInfo = new StackTraceElement("unknown", "unknown", "unknown", -1);
         }
 
         /*// "yyyy-MM-dd HH:mm:ss [ClassName]-[MethodName]-[LineNumber]-[ThreadName] log";

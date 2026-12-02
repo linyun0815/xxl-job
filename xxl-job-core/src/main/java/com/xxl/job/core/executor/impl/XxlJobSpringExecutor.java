@@ -52,8 +52,10 @@ public class XxlJobSpringExecutor extends XxlJobExecutor implements ApplicationC
         // scan JobHandler method
         scanJobHandlerMethod(applicationContext);
 
-        // refresh GlueFactory
-        GlueFactory.refreshInstance(1);
+        // refresh GlueFactory, skip when glue (non-BEAN) task is disabled
+        if (getGlueEnabled()) {
+            GlueFactory.refreshInstance(1);
+        }
 
         // super start
         try {

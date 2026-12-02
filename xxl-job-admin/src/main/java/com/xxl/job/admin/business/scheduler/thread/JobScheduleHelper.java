@@ -63,8 +63,8 @@ public class JobScheduleHelper {
                 }
                 logger.info(">>>>>>>>> init xxl-job admin scheduler success.");
 
-                // pre-read count: treadpool-size * 10 (trigger-qps: 1000ms / 100ms each trigger cost)
-                int preReadCount = (XxlJobAdminBootstrap.getInstance().getTriggerPoolFastMax() + XxlJobAdminBootstrap.getInstance().getTriggerPoolSlowMax()) * 10;
+                // pre-read count: trigger-pool-size * 10, capped by admin config
+                int preReadCount = XxlJobAdminBootstrap.getInstance().getPreReadCount();
 
                 // do schedule
                 while (!scheduleThreadToStop) {

@@ -48,6 +48,9 @@ public class I18nUtil implements InitializingBean {
         // init single
         single = this;
 
+        // precompute full i18n json once, reused by every page render
+        allI18nJson = buildAllI18nJson();
+
         // init i18n-enum
         initI18nEnum();
     }
@@ -70,6 +73,7 @@ public class I18nUtil implements InitializingBean {
     // ---------------------- tool ----------------------
 
     private static Properties prop = null;
+    private static volatile String allI18nJson = null;
     public static Properties loadI18nProp(){
         if (prop != null) {
             return prop;
@@ -111,20 +115,28 @@ public class I18nUtil implements InitializingBean {
             return null;
         }
 
+        // full map is precomputed and cached
+        if (keys == null || keys.length == 0) {
+            return allI18nJson;
+        }
+
         // build
         Map<String, String> map = new HashMap<>();
 
         Properties prop = loadI18nProp();
-        if (keys!=null && keys.length>0) {
-            for (String key: keys) {
-                map.put(key, prop.getProperty(key));
-            }
-        } else {
-            for (String key: prop.stringPropertyNames()) {
-                map.put(key, prop.getProperty(key));
-            }
+        for (String key: keys) {
+            map.put(key, prop.getProperty(key));
         }
 
+        return GsonTool.toJson(map);
+    }
+
+    private static String buildAllI18nJson() {
+        Map<String, String> map = new HashMap<>();
+        Properties prop = loadI18nProp();
+        for (String key: prop.stringPropertyNames()) {
+            map.put(key, prop.getProperty(key));
+        }
         return GsonTool.toJson(map);
     }
 

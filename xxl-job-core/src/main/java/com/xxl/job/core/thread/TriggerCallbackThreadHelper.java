@@ -130,7 +130,7 @@ public class TriggerCallbackThreadHelper {
         }
 
         // 2、stop retryCallbackThread
-        if (callbackMessageQueue != null) {
+        if (retryCallbackThread != null) {
             retryCallbackThread.stop();
         }
     }
@@ -183,17 +183,22 @@ public class TriggerCallbackThreadHelper {
      * append callback result, to each joblog
      */
     private void appendCallbackResult(List<CallbackData> callbackParamList, String logContent){
-        for (CallbackData callbackParam: callbackParamList) {
-            String logFileName = XxlJobFileAppender.makeLogFileName(new Date(callbackParam.getLogDateTime()), callbackParam.getLogId());
-            XxlJobContext.setXxlJobContext(new XxlJobContext(
-                    -1,
-                    null,
-                    -1,
-                    -1,
-                    logFileName,
-                    -1,
-                    -1));
-            XxlJobHelper.log(logContent);
+        try {
+            for (CallbackData callbackParam: callbackParamList) {
+                String logFileName = XxlJobFileAppender.makeLogFileName(new Date(callbackParam.getLogDateTime()), callbackParam.getLogId());
+                XxlJobContext.setXxlJobContext(new XxlJobContext(
+                        -1,
+                        null,
+                        -1,
+                        -1,
+                        logFileName,
+                        -1,
+                        -1));
+                XxlJobHelper.log(logContent);
+            }
+        } finally {
+            // release context on the reused callback thread
+            XxlJobContext.clear();
         }
     }
 

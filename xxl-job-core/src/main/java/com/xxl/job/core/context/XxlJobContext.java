@@ -170,4 +170,11 @@ public class XxlJobContext {
         return contextHolder.get();
     }
 
+    /**
+     * remove xxl-job context, release the thread-local reference after execution
+     */
+    public static void clear(){
+        contextHolder.remove();
+    }
+
 }

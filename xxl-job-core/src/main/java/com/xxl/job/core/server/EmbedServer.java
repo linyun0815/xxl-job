@@ -15,7 +15,7 @@ import com.xxl.tool.response.Response;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.*;
-import io.netty.channel.nio.NioEventLoopGroup;
+import io.netty.channel.nio.NioIoHandler;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.netty.handler.codec.http.*;
@@ -51,21 +51,19 @@ public class EmbedServer {
         thread = new Thread(new Runnable() {
             @Override
             public void run() {
-                // param
-                EventLoopGroup bossGroup = new NioEventLoopGroup();
-                EventLoopGroup workerGroup = new NioEventLoopGroup();
+                // param, cap event-loop and biz threads for low-memory deployments
+                int workerThreads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors()));
+                int bizPoolMax = Integer.getInteger("xxl.job.executor.embed.pool-max", 100);
+                int bizPoolQueueSize = Integer.getInteger("xxl.job.executor.embed.queue-size", 1000);
+                EventLoopGroup bossGroup = new MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory());
+                EventLoopGroup workerGroup = new MultiThreadIoEventLoopGroup(workerThreads, NioIoHandler.newFactory());
                 ThreadPoolExecutor bizThreadPool = new ThreadPoolExecutor(
                         0,
-                        200,
+                        bizPoolMax,
                         60L,
                         TimeUnit.SECONDS,
-                        new LinkedBlockingQueue<Runnable>(2000),
-                        new ThreadFactory() {
-                            @Override
-                            public Thread newThread(Runnable r) {
-                                return new Thread(r, "xxl-job, EmbedServer bizThreadPool-" + r.hashCode());
-                            }
-                        },
+                        new LinkedBlockingQueue<Runnable>(bizPoolQueueSize),
+                        Thread.ofVirtual().name("xxl-job, EmbedServer bizThreadPool-", 0).factory(),
                         new RejectedExecutionHandler() {
                             @Override
                             public void rejectedExecution(Runnable r, ThreadPoolExecutor executor) {

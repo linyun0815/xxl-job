@@ -57,6 +57,7 @@ public class XxlJobExecutor  {
     private String logPath = "/data/applogs/xxl-job/jobhandler";    // executor log-path
     private int logRetentionDays = 30;                              // executor log-retention-days
     private boolean glueEnabled = true;                             // executor glue (non-BEAN) task enable, default true
+    private int triggerQueueCapacity = 200;                         // per-job trigger queue capacity, bounded to avoid unbounded memory growth
 
     public void setAdminAddresses(String adminAddresses) {
         this.adminAddresses = adminAddresses;
@@ -91,6 +92,9 @@ public class XxlJobExecutor  {
     public void setGlueEnabled(boolean glueEnabled) {
         this.glueEnabled = glueEnabled;
     }
+    public void setTriggerQueueCapacity(int triggerQueueCapacity) {
+        this.triggerQueueCapacity = triggerQueueCapacity;
+    }
 
     public String getAppname() {
         return appname;
@@ -106,6 +110,9 @@ public class XxlJobExecutor  {
     }
     public boolean getGlueEnabled() {
         return glueEnabled;
+    }
+    public int getTriggerQueueCapacity() {
+        return triggerQueueCapacity;
     }
 
 
@@ -388,7 +395,7 @@ public class XxlJobExecutor  {
 
     private final ConcurrentMap<Integer, JobThread> jobThreadRepository = new ConcurrentHashMap<>();
     public JobThread registJobThread(int jobId, IJobHandler handler, String removeOldReason){
-        JobThread newJobThread = new JobThread(jobId, handler);
+        JobThread newJobThread = new JobThread(jobId, handler, triggerQueueCapacity);
         newJobThread.start();
         logger.info(">>>>>>>>>>> xxl-job register JobThread success, jobId:{}, handler:{}", new Object[]{jobId, handler});
 

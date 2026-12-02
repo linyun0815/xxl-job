@@ -9,7 +9,6 @@ import com.xxl.job.core.openapi.admin.dto.RegistryRequest;
 import com.xxl.tool.concurrent.CyclicThread;
 import com.xxl.tool.core.CollectionTool;
 import com.xxl.tool.core.StringTool;
-import com.xxl.tool.json.GsonTool;
 import com.xxl.tool.response.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -102,7 +101,7 @@ public class JobRegistryHelper {
 						}
 					}
 
-					// c、write group address
+					// c、write group address, only when changed
 					for (XxlJobGroup group: groupList) {
 						List<String> registryList = appnameAddressMap.get(group.getAppname());
 						// generate address list
@@ -110,6 +109,10 @@ public class JobRegistryHelper {
 						if (CollectionTool.isNotEmpty(registryList)) {
 							Collections.sort(registryList);
 							addressListStr = StringTool.join(registryList, ",");
+						}
+						// skip unchanged group
+						if (Objects.equals(addressListStr, group.getAddressList())) {
+							continue;
 						}
 						// fill address
 						group.setAddressList(addressListStr);
@@ -119,7 +122,7 @@ public class JobRegistryHelper {
 					}
 				}
 
-				// 2.2、refresh localcache
+				// 2.2、refresh localcache, compare fields directly instead of serializing maps
 				List<XxlJobGroup> jobGroupList = XxlJobAdminBootstrap.getInstance().getXxlJobGroupMapper().findAll();
 				Map<String, XxlJobGroup> appname2GroupCacheNew = new ConcurrentHashMap<>();
 				Map<Integer, XxlJobGroup> id2GroupCacheNew = new ConcurrentHashMap<>();
@@ -130,7 +133,7 @@ public class JobRegistryHelper {
 						id2GroupCacheNew.put(group.getId(), group);
 					}
 				}
-				if (!GsonTool.toJson(appname2GroupCacheNew).equals(GsonTool.toJson(appname2GroupCache))) {
+				if (!sameGroupCache(appname2GroupCache, appname2GroupCacheNew)) {
 					appname2GroupCache = appname2GroupCacheNew;
 					id2GroupCache = id2GroupCacheNew;
 					logger.info(">>>>>>>>>>> xxl-job, JobRegistryHelper, detect changes and refresh JobGroupCache success, appname2GroupCache:{}, id2GroupCache:{}", appname2GroupCache, id2GroupCache);
@@ -153,6 +156,34 @@ public class JobRegistryHelper {
 
 		// 2、registryMonitorThread
 		registryMonitorThread.stop();
+	}
+
+	/**
+	 * compare group caches by business fields, ignore updateTime
+	 */
+	static boolean sameGroupCache(Map<String, XxlJobGroup> oldCache, Map<String, XxlJobGroup> newCache) {
+		if (oldCache.size() != newCache.size()) {
+			return false;
+		}
+		for (Map.Entry<String, XxlJobGroup> entry : newCache.entrySet()) {
+			XxlJobGroup oldGroup = oldCache.get(entry.getKey());
+			if (oldGroup == null || !sameGroup(oldGroup, entry.getValue())) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	static boolean sameGroup(XxlJobGroup left, XxlJobGroup right) {
+		if (left == null || right == null) {
+			return left == right;
+		}
+		return left.getId() == right.getId()
+				&& Objects.equals(left.getAppname(), right.getAppname())
+				&& Objects.equals(left.getName(), right.getName())
+				&& left.getAddressType() == right.getAddressType()
+				&& Objects.equals(left.getAddressList(), right.getAddressList())
+				&& Objects.equals(left.getAccessToken(), right.getAccessToken());
 	}
 
 

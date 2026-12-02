@@ -38,9 +38,13 @@ public class JobThread extends Thread{
 
 
 	public JobThread(int jobId, IJobHandler handler) {
+		this(jobId, handler, 200);
+	}
+
+	public JobThread(int jobId, IJobHandler handler, int triggerQueueCapacity) {
 		this.jobId = jobId;
 		this.handler = handler;
-		this.triggerQueue = new LinkedBlockingQueue<>();
+		this.triggerQueue = new LinkedBlockingQueue<>(Math.max(1, triggerQueueCapacity));
 		this.triggerLogIdSet = ConcurrentHashMap.newKeySet();		// Collections.synchronizedSet(new HashSet<Long>());
 
 		// assign job thread name
@@ -60,8 +64,12 @@ public class JobThread extends Thread{
 			return Response.of(XxlJobContext.HANDLE_CODE_FAIL, "repeat trigger job, logId:" + triggerParam.getLogId());
 		}
 
-		// push trigger queue
-		triggerQueue.add(triggerParam);
+		// push trigger queue, bounded to avoid unbounded memory growth
+		if (!triggerQueue.offer(triggerParam)) {
+			triggerLogIdSet.remove(triggerParam.getLogId());
+			logger.warn(">>>>>>>>>>> xxl-job trigger queue is full, jobId:{}, queueSize:{}", jobId, triggerQueue.size());
+			return Response.of(XxlJobContext.HANDLE_CODE_FAIL, "trigger queue is full, jobId:" + jobId);
+		}
         return Response.ofSuccess();
 	}
 
@@ -141,9 +149,9 @@ public class JobThread extends Thread{
 									return true;
 								}
 							});
-							futureThread = new Thread(futureTask);
-							futureThread.setName("xxl-job, JobThread-future-"+jobId+"-"+System.currentTimeMillis());
-							futureThread.start();
+							futureThread = Thread.ofVirtual()
+									.name("xxl-job, JobThread-future-"+jobId+"-"+System.currentTimeMillis())
+									.start(futureTask);
 
 							Boolean tempResult = futureTask.get(triggerParam.getExecutorTimeout(), TimeUnit.SECONDS);
 						} catch (TimeoutException e) {
@@ -199,14 +207,15 @@ public class JobThread extends Thread{
 				XxlJobHelper.log("<br>----------- JobThread Exception:" + errorMsg + "<br>----------- xxl-job job execute end(error) -----------");
 			} finally {
                 if(triggerParam != null) {
+                    XxlJobContext xxlJobContext = XxlJobContext.getXxlJobContext();
                     // callback handler info
                     if (!toStop) {
                         // common
                         XxlJobExecutor.getInstance().getTriggerCallbackThreadHelper().pushCallBack(new CallbackData(
                         		triggerParam.getLogId(),
 								triggerParam.getLogDateTime(),
-								XxlJobContext.getXxlJobContext().getHandleCode(),
-								XxlJobContext.getXxlJobContext().getHandleMsg() )
+								xxlJobContext != null ? xxlJobContext.getHandleCode() : XxlJobContext.HANDLE_CODE_FAIL,
+								xxlJobContext != null ? xxlJobContext.getHandleMsg() : "job context lost" )
 						);
                     } else {
                         // is killed
@@ -218,6 +227,8 @@ public class JobThread extends Thread{
 						);
                     }
                 }
+                // release context, avoid retaining handle-msg on the long-lived job thread
+                XxlJobContext.clear();
             }
         }
 

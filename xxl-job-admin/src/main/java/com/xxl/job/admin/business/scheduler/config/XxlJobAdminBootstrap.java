@@ -194,6 +194,12 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
     @Value("${xxl.job.triggerpool.slow.max}")
     private int triggerPoolSlowMax;
 
+    @Value("${xxl.job.triggerpool.fast.queue-size:1000}")
+    private int triggerPoolFastQueueSize;
+
+    @Value("${xxl.job.triggerpool.slow.queue-size:2000}")
+    private int triggerPoolSlowQueueSize;
+
     @Value("${xxl.job.schedule.batchsize}")
     private int scheduleBatchSize;
 
@@ -243,17 +249,33 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
     }
 
     public int getTriggerPoolFastMax() {
-        if (triggerPoolFastMax < 200) {
-            return 200;
+        if (triggerPoolFastMax < 20) {
+            return 20;
         }
         return triggerPoolFastMax;
     }
 
     public int getTriggerPoolSlowMax() {
-        if (triggerPoolSlowMax < 100) {
-            return 100;
+        if (triggerPoolSlowMax < 10) {
+            return 10;
         }
         return triggerPoolSlowMax;
+    }
+
+    public int getTriggerPoolFastQueueSize() {
+        return triggerPoolFastQueueSize > 0 ? triggerPoolFastQueueSize : 1000;
+    }
+
+    public int getTriggerPoolSlowQueueSize() {
+        return triggerPoolSlowQueueSize > 0 ? triggerPoolSlowQueueSize : 2000;
+    }
+
+    /**
+     * pre-read count for scheduler: trigger-pool-size * 10, capped to the upstream maximum
+     */
+    public int getPreReadCount() {
+        long preReadCount = ((long) getTriggerPoolFastMax() + getTriggerPoolSlowMax()) * 10;
+        return (int) Math.min(preReadCount, 5000L);
     }
 
     public int getScheduleBatchSize() {

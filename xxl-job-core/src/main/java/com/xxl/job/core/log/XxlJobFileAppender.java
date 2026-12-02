@@ -7,12 +7,14 @@ import com.xxl.tool.io.FileTool;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Date;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 
 /**
  * store trigger log in each log-file
@@ -117,6 +119,15 @@ public class XxlJobFileAppender {
 	}
 
 	/**
+	 * max lines returned by one readLog request, the admin UI pages through the rest
+	 */
+	private static final int MAX_READ_LINES = 1000;
+	/**
+	 * max bytes returned by one readLog request, protects against a single huge file
+	 */
+	private static final int MAX_READ_BYTES = 1024 * 1024;
+
+	/**
 	 * support read log-file
 	 *
 	 * @param logFileName	log file name
@@ -133,42 +144,39 @@ public class XxlJobFileAppender {
             return new LogData(fromLineNum, 0, "readLog fail, logFile not exists", true);
 		}
 
-		// read data
+		// read data, stream with a bounded window to avoid loading the whole file into memory
         StringBuilder logContentBuilder = new StringBuilder();
-        // num: [from, to], start as 1
-        AtomicInteger toLineNum = new AtomicInteger(0);
-        AtomicInteger currentLineNum = new AtomicInteger(0);
-        /*int readLineCount = 0;*/
+        int toLineNum = 0;
+        int currentLineNum = 0;
+        int readLineCount = 0;
 
-        // do read
-        try {
-            FileTool.readLines(logFileName, new Consumer<String>() {
-                @Override
-                public void accept(String line) {
-                    // refresh line num
-                    currentLineNum.incrementAndGet();
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(logFileName), StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // refresh line num
+                currentLineNum++;
 
-                    // valid
-                    if (currentLineNum.get() < fromLineNum) {
-                        return;
-                    }
-
-                    // Limit return less than 1000 rows per query request	// todo
-                    /*if(++readLineCount >= 1000) {
-                        break;
-                    }*/
-
-                    // collect line data
-                    toLineNum.set(currentLineNum.get());
-                    logContentBuilder.append(line).append(System.lineSeparator());      // [from, to], start as 1
+                // valid
+                if (currentLineNum < fromLineNum) {
+                    continue;
                 }
-            });
+
+                // limit lines / bytes per request
+                if (readLineCount >= MAX_READ_LINES || logContentBuilder.length() >= MAX_READ_BYTES) {
+                    break;
+                }
+
+                // collect line data
+                logContentBuilder.append(line).append(System.lineSeparator());      // [from, to], start as 1
+                readLineCount++;
+                toLineNum = currentLineNum;
+            }
         } catch (IOException e) {
             logger.error("XxlJobFileAppender readLog error, logFileName:{}, fromLineNum:{}", logFileName, fromLineNum, e);
         }
 
-        // result
-        return new LogData(fromLineNum, toLineNum.get(), logContentBuilder.toString(), false);
+		// result
+		return new LogData(fromLineNum, toLineNum, logContentBuilder.toString(), false);
 	}
 
 }

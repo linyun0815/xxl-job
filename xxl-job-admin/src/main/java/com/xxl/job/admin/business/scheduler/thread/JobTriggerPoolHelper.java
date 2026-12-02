@@ -27,12 +27,14 @@ public class JobTriggerPoolHelper {
      * start
      */
     public void start(){
+        int fastMax = XxlJobAdminBootstrap.getInstance().getTriggerPoolFastMax();
+        int slowMax = XxlJobAdminBootstrap.getInstance().getTriggerPoolSlowMax();
         fastTriggerPool = new ThreadPoolExecutor(
-                10,
-                XxlJobAdminBootstrap.getInstance().getTriggerPoolFastMax(),
+                Math.min(10, fastMax),
+                fastMax,
                 60L,
                 TimeUnit.SECONDS,
-                new LinkedBlockingQueue<Runnable>(2000),
+                new LinkedBlockingQueue<Runnable>(XxlJobAdminBootstrap.getInstance().getTriggerPoolFastQueueSize()),
                 new ThreadFactory() {
                     @Override
                     public Thread newThread(Runnable r) {
@@ -47,11 +49,11 @@ public class JobTriggerPoolHelper {
                 });
 
         slowTriggerPool = new ThreadPoolExecutor(
-                10,
-                XxlJobAdminBootstrap.getInstance().getTriggerPoolSlowMax(),
+                Math.min(10, slowMax),
+                slowMax,
                 60L,
                 TimeUnit.SECONDS,
-                new LinkedBlockingQueue<Runnable>(5000),
+                new LinkedBlockingQueue<Runnable>(XxlJobAdminBootstrap.getInstance().getTriggerPoolSlowQueueSize()),
                 new ThreadFactory() {
                     @Override
                     public Thread newThread(Runnable r) {
