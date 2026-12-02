@@ -53,7 +53,7 @@ public class GlueFactory {
 		if (StringTool.isNotBlank(codeSource)) {
 			Class<?> clazz = getCodeSourceClass(codeSource);
 			if (clazz != null) {
-				Object instance = clazz.newInstance();
+				Object instance = clazz.getDeclaredConstructor().newInstance();
                 if (instance instanceof IJobHandler) {
                     this.injectService(instance);
                     return (IJobHandler) instance;
