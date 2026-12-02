@@ -817,7 +817,7 @@ Source repository address | Release Download
 - [Gitter](https://gitter.im/xuxueli/xxl-job)
 
 ### 1.5 Environment
-- JDK：1.8+
+- JDK：25+ (this custom build requires JDK 25; upstream 3.x requires JDK 17+)
 - Mysql：5.7+
 - Maven：3+
 
