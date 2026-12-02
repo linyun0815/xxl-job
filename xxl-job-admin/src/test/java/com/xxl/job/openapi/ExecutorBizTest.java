@@ -8,6 +8,7 @@ import com.xxl.job.core.glue.GlueTypeEnum;
 import com.xxl.tool.http.HttpTool;
 import com.xxl.tool.response.Response;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,7 @@ import org.slf4j.LoggerFactory;
  *
  * Created by xuxueli on 17/5/12.
  */
+@Tag("e2e")
 public class ExecutorBizTest {
     private static final Logger logger = LoggerFactory.getLogger(ExecutorBizTest.class);
 

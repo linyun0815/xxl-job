@@ -3,6 +3,7 @@ package com.xxl.job.admin.business.mapper;
 import com.xxl.job.admin.business.model.XxlJobLogReport;
 import com.xxl.tool.core.DateTool;
 import jakarta.annotation.Resource;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.util.Date;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Tag("db")
 public class XxlJobLogReportMapperTest {
     private static final Logger logger = LoggerFactory.getLogger(XxlJobLogMapperTest.class);
 

@@ -3,6 +3,7 @@ package com.xxl.job.admin.business.controller;
 import com.xxl.sso.core.constant.Const;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,6 +14,7 @@ import org.springframework.util.MultiValueMap;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
+@Tag("db")
 public class JobInfoControllerTest extends AbstractSpringMvcTest {
   private static Logger logger = LoggerFactory.getLogger(JobInfoControllerTest.class);
 

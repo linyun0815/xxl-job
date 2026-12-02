@@ -2,6 +2,7 @@ package com.xxl.job.admin.business.schedule;
 
 import com.xxl.job.admin.business.scheduler.config.XxlJobAdminBootstrap;
 import com.xxl.tool.core.DateTool;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,6 +14,7 @@ import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 @SpringBootTest
+@Tag("e2e")
 public class JobScheduleTest {
     private static Logger logger = LoggerFactory.getLogger(JobScheduleTest.class);
 

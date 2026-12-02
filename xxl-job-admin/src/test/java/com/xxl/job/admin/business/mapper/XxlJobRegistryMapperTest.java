@@ -3,6 +3,7 @@ package com.xxl.job.admin.business.mapper;
 import com.xxl.job.admin.business.model.XxlJobRegistry;
 import com.xxl.job.core.constant.RegistTypeEnum;
 import jakarta.annotation.Resource;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@Tag("db")
 public class XxlJobRegistryMapperTest {
 
     @Resource

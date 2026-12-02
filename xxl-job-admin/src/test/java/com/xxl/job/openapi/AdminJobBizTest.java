@@ -8,6 +8,7 @@ import com.xxl.job.core.openapi.admin.dto.JobTriggerRequest;
 import com.xxl.job.core.openapi.admin.dto.JobUpdateRequest;
 import com.xxl.tool.http.HttpTool;
 import com.xxl.tool.response.Response;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * @author xuxueli
  */
+@Tag("e2e")
 public class AdminJobBizTest {
     private static final Logger logger = LoggerFactory.getLogger(AdminJobBizTest.class);
 
