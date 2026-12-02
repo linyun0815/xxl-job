@@ -261,7 +261,7 @@ mvn -pl xxl-job-admin -am -Dmaven.test.skip=false -Dsurefire.failIfNoSpecifiedTe
 3. **access token**：3.5.0 按执行器组校验 `xxl_job_group.access_token`，必须与执行器 `XXL_JOB_ACCESS_TOKEN` 一致；3.5.0 admin 不再读取全局 `xxl.job.accessToken`。
 4. **密码算法**：MD5 -> SHA-256；旧库迁移后必须重置密码（脚本会把 admin 重置为 123456）。
 5. **数据库迁移是单向的**：回滚 2.4.0 必须恢复迁移前备份。
-6. **本地仓库覆盖**：`mvn install` 会把定制版 `com.xuxueli:xxl-job-core:3.5.0` 写入本地仓库，后续 full-cloud 构建会使用它；如要恢复官方包，删除本地仓库对应目录后重新下载。
+6. **本地仓库覆盖**：`mvn install` 会把定制版 `com.xuxueli:xxl-job-core:3.5.0` 写入本地仓库，后续 full-cloud 构建会使用它；如要恢复官方包，删除本地仓库对应目录后重新下载。CI/服务器构建若没有先安装定制版，会从 Maven Central 解析官方 3.5.0：功能兼容，但不包含本次 core 层内存优化（有界触发队列、日志分页、Netty 池收紧等）；需要一致行为时，请把定制版发布到私有仓库或在构建机先执行 `mvn install`。
 7. **镜像**：优先确认 `xuxueli/xxl-job-admin:3.5.0` 是否可拉取；否则用本仓库 Dockerfile 构建（JDK 25），并设置 `XXL_JOB_ADMIN_IMAGE`。
 8. **触发池下限**：只有本定制版把下限降到 20/10；官方 3.5.0 仍会把小于 200/100 的配置抬高。
 
