@@ -1,0 +1,127 @@
+### web
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    threads:
+      max: 50
+      min-spare: 5
+    max-connections: 1024
+    accept-count: 100
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+  ### web config: error page、controller-format
+  web:
+    error:
+      whitelabel:
+        enabled: false
+    ### resources
+    resources:
+      static-locations: "classpath:/static/"
+      cache:
+        cachecontrol:
+          max-age: 365d
+  jackson:
+    date-format: "yyyy-MM-dd HH:mm:ss"
+
+  ### resources
+  mvc:
+    servlet:
+      load-on-startup: 0
+    static-path-pattern: "/static/**"
+
+  ### freemarker
+  freemarker:
+    templateLoaderPath: "classpath:/templates/"
+    suffix: .ftl
+    charset: UTF-8
+    request-context-attribute: request
+    settings:
+      number_format: "0.##########"
+      new_builtin_class_resolver: safer
+
+  ### datasource-pool
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      auto-commit: true
+      idle-timeout: 300000
+      pool-name: HikariCP
+      max-lifetime: 900000
+      connection-timeout: 10000
+      validation-timeout: 1000
+
+    ### xxl-job, datasource
+    url: "jdbc:mysql://81.71.14.200:13306/xxl_job?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
+    username: root
+    password: Shy16607738141#
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  ### xxl-job, email
+  mail:
+    host: smtp.qq.com
+    port: 25
+    username: "xxx@qq.com"
+    from: "xxx@qq.com"
+    password: xxx
+    properties:
+      mail.smtp.auth: "true"
+      mail.smtp.starttls.enable: "true"
+      mail.smtp.starttls.required: "true"
+      mail.smtp.socketFactory.class: javax.net.ssl.SSLSocketFactory
+
+### web config: actuator
+management:
+  server:
+    base-path: /actuator
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+  ### mail health
+  health:
+    mail:
+      enabled: false
+
+### mybatis
+mybatis:
+  mapper-locations: "classpath:/mapper/**/*Mapper.xml"
+
+### xxl-job
+xxl:
+  job:
+    ### request executor timeout, by second, default 3s
+    timeout: 3
+    ### i18n (default is zh_CN, and you can choose "zh_CN", "zh_TC" and "en")
+    i18n: zh_CN
+    ## triggerpool max size
+    triggerpool:
+      fast:
+        max: 100
+        queue-size: 1000
+      slow:
+        max: 50
+        queue-size: 2000
+    ## schedule batch size
+    schedule:
+      batchsize: 100
+    ### log retention days
+    logretentiondays: 30
+
+### xxl-sso
+xxl-sso:
+  token:
+    key: xxl_job_login_token
+    timeout: 604800000
+  client:
+    excluded:
+      paths: ""
+    login:
+      path: /auth/login

@@ -179,8 +179,8 @@
             paginationPreText: '<<',		// 跳转页面的 上一页按钮
             paginationNextText: '>>',		// 跳转页面的 下一页按钮
             paginationLoop: false,          // 是否循环翻页
-            showRefresh: true,				// 显示刷新按钮
-            showColumns: true,				// 显示/隐藏列
+            showRefresh: false,			// 不显示刷新按钮
+            showColumns: false,			// 不显示显示/隐藏列按钮
             minimumCountColumns: 2,			// 最少允许的列数
             // onLoadSuccess: function(data) {}
             onAll: function(name, args) {
@@ -192,14 +192,14 @@
                 var selectLen = rows.length;
 
                 if (selectLen > 0) {
-                    $("#data_operation .selectAny").removeClass('disabled');
+                    $("#data_operation .selectAny").removeClass('is-disabled');
                 } else {
-                    $("#data_operation .selectAny").addClass('disabled');
+                    $("#data_operation .selectAny").addClass('is-disabled');
                 }
                 if (selectLen === 1) {
-                    $("#data_operation .selectOnlyOne").removeClass('disabled');
+                    $("#data_operation .selectOnlyOne").removeClass('is-disabled');
                 } else {
-                    $("#data_operation .selectOnlyOne").addClass('disabled');
+                    $("#data_operation .selectOnlyOne").addClass('is-disabled');
                 }
             }
         });
@@ -253,8 +253,8 @@
             clickToSelect: true, 			// 是否启用点击选中行
             multipleSelectRow: true,        // 启动多选行：点击 选择单行，Shift+点击 选择连续行, Commond+点击 非连续选择多行
             sortable: false, 				// 是否启用排序
-            showRefresh: true,				// 显示刷新按钮
-            showColumns: true,				// 显示/隐藏列
+            showRefresh: false,			// 不显示刷新按钮
+            showColumns: false,			// 不显示显示/隐藏列按钮
             minimumCountColumns: 2,			// 最少允许的列数
             onAll: function(name, args) {
                 // filter
@@ -265,14 +265,14 @@
                 var selectLen = rows.length;
 
                 if (selectLen > 0) {
-                    $("#data_operation .selectAny").removeClass('disabled');
+                    $("#data_operation .selectAny").removeClass('is-disabled');
                 } else {
-                    $("#data_operation .selectAny").addClass('disabled');
+                    $("#data_operation .selectAny").addClass('is-disabled');
                 }
                 if (selectLen === 1) {
-                    $("#data_operation .selectOnlyOne").removeClass('disabled');
+                    $("#data_operation .selectOnlyOne").removeClass('is-disabled');
                 } else {
-                    $("#data_operation .selectOnlyOne").addClass('disabled');
+                    $("#data_operation .selectOnlyOne").addClass('is-disabled');
                 }
             }
         });

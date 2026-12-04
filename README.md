@@ -56,7 +56,7 @@ mvn -pl xxl-job-admin -am -Dmaven.test.skip=false -Dsurefire.failIfNoSpecifiedTe
 ## 运行调度中心
 
 1. 导入数据库：`mysql -uroot -p < doc/db/tables_xxl_job.sql`
-2. 按需修改 `xxl-job-admin/src/main/resources/application.properties` 的数据源/邮箱配置
+2. 按需修改 `xxl-job-admin/src/main/resources/application.yml` 的数据源/邮箱配置
 3. 启动：
 
 ```bash

@@ -1,33 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<#-- import macro -->
 	<#import "./common.macro.ftl" as netCommon>
 
 	<meta charset="UTF-8">
 	<title>Error</title>
-    <style type="text/css"> 
-        body { background-color: #fff; color: #666; text-align: center; font-family: arial, sans-serif; }
-        div.dialog {
-            width: 80%;
-            padding: 1em 4em;
-            margin: 4em auto 0 auto;
-            border: 1px solid #ccc;
-            border-right-color: #999;
-            border-bottom-color: #999;
-        }
-        h1 { font-size: 100%; color: #f00; line-height: 1.5em; }
-    </style>
-    
-</head> 
-</head>
-<body> 
+	<link rel="stylesheet" href="${request.contextPath}/static/plugins/element-plus/index.css?v=2.14.9">
+	<link rel="stylesheet" href="${request.contextPath}/static/framework/admin.widget.css">
 
-	<div class="dialog"> 
-	    <h1>System Error</h1>
-		<p><#if exceptionMsg?exists>${exceptionMsg}<#else>Unknown Error.</#if></p>
-		<a href="javascript:window.location.href='${request.contextPath}/'" id="go_back" >Back</a>
-	    </p> 
+</head>
+<body>
+
+	<div class="el-container xxl-page">
+		<main class="el-main" style="justify-content: center;">
+			<div class="el-row is-justify-center xxl-gutter">
+				<div class="el-col el-col-xs-24 el-col-sm-16 el-col-md-12">
+					<div class="el-card is-always-shadow">
+						<div class="el-card__header" style="color: var(--el-color-danger); font-size: var(--el-font-size-medium); font-weight: 600;">System Error</div>
+						<div class="el-card__body">
+							<p style="margin: 0 0 20px; color: var(--el-text-color-regular); word-break: break-word;"><#if exceptionMsg?exists>${exceptionMsg}<#else>Unknown Error.</#if></p>
+							<a href="javascript:window.location.href='${request.contextPath}/'" id="go_back" class="el-button el-button--primary" >Back</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
 	</div>
 
 <!-- 3-script start -->

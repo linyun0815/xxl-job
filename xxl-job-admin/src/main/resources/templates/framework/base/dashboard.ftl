@@ -10,67 +10,64 @@
     <!-- 1-style end -->
 
 </head>
-<body class="hold-transition" style="background-color: #ecf0f5;">
-<div class="wrapper">
-    <section class="content">
+<body>
+<div class="el-container xxl-page">
+    <main class="el-main">
 
         <#-- 2-biz start -->
 
         <!-- 任务信息 -->
-        <div class="row">
+        <div class="el-row xxl-gutter">
 
             <#-- 任务信息 -->
-            <div class="col-md-4 col-sm-6 col-xs-12">
-                <div class="info-box bg-aqua">
-                    <span class="info-box-icon"><i class="fa fa-flag-o"></i></span>
-
-                    <div class="info-box-content">
-                        <span class="info-box-text">${I18n.job_dashboard_job_num}</span>
-                        <span class="info-box-number">${jobInfoCount}</span>
-
-                        <div class="progress">
-                            <div class="progress-bar" style="width: 100%"></div>
+            <div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-8">
+                <div class="el-card is-always-shadow">
+                    <div class="el-card__body">
+                        <div class="xxl-stat">
+                            <span class="el-avatar" style="--el-avatar-size: 48px; --el-avatar-bg-color: var(--el-color-primary-light-9); --el-avatar-text-color: var(--el-color-primary); --el-avatar-icon-size: 20px;"><i class="fa fa-flag-o"></i></span>
+                            <div class="el-statistic">
+                                <div class="el-statistic__head">${I18n.job_dashboard_job_num}</div>
+                                <div class="el-statistic__content"><span class="el-statistic__value">${jobInfoCount}</span></div>
+                            </div>
                         </div>
-                        <span class="progress-description">${I18n.job_dashboard_job_num_tip}</span>
+                        <p style="margin: 12px 0 0; font-size: var(--el-font-size-extra-small); color: var(--el-text-color-secondary);">${I18n.job_dashboard_job_num_tip}</p>
                     </div>
                 </div>
             </div>
 
             <#-- 调度信息 -->
-            <div class="col-md-4 col-sm-6 col-xs-12" >
-                <div class="info-box bg-yellow">
-                    <span class="info-box-icon"><i class="fa fa-calendar"></i></span>
-
-                    <div class="info-box-content">
-                        <span class="info-box-text">${I18n.job_dashboard_trigger_num}</span>
-                        <span class="info-box-number">${jobLogCount}</span>
-
-                        <div class="progress">
-                            <div class="progress-bar" style="width: 100%" ></div>
+            <div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-8">
+                <div class="el-card is-always-shadow">
+                    <div class="el-card__body">
+                        <div class="xxl-stat">
+                            <span class="el-avatar" style="--el-avatar-size: 48px; --el-avatar-bg-color: var(--el-color-warning-light-9); --el-avatar-text-color: var(--el-color-warning); --el-avatar-icon-size: 20px;"><i class="fa fa-calendar"></i></span>
+                            <div class="el-statistic">
+                                <div class="el-statistic__head">${I18n.job_dashboard_trigger_num}</div>
+                                <div class="el-statistic__content"><span class="el-statistic__value">${jobLogCount}</span></div>
+                            </div>
                         </div>
-                        <span class="progress-description">
-                                ${I18n.job_dashboard_trigger_num_tip}
+                        <p style="margin: 12px 0 0; font-size: var(--el-font-size-extra-small); color: var(--el-text-color-secondary);">
+                            ${I18n.job_dashboard_trigger_num_tip}
                             <#--<#if jobLogCount gt 0>
                                 调度成功率：${(jobLogSuccessCount*100/jobLogCount)?string("0.00")}<small>%</small>
                             </#if>-->
-                            </span>
+                        </p>
                     </div>
                 </div>
             </div>
 
             <#-- 执行器 -->
-            <div class="col-md-4 col-sm-6 col-xs-12">
-                <div class="info-box bg-green">
-                    <span class="info-box-icon"><i class="fa ion-ios-settings-strong"></i></span>
-
-                    <div class="info-box-content">
-                        <span class="info-box-text">${I18n.job_dashboard_jobgroup_num}</span>
-                        <span class="info-box-number">${executorCount}</span>
-
-                        <div class="progress">
-                            <div class="progress-bar" style="width: 100%"></div>
+            <div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-8">
+                <div class="el-card is-always-shadow">
+                    <div class="el-card__body">
+                        <div class="xxl-stat">
+                            <span class="el-avatar" style="--el-avatar-size: 48px; --el-avatar-bg-color: var(--el-color-success-light-9); --el-avatar-text-color: var(--el-color-success); --el-avatar-icon-size: 20px;"><i class="fa fa-cogs"></i></span>
+                            <div class="el-statistic">
+                                <div class="el-statistic__head">${I18n.job_dashboard_jobgroup_num}</div>
+                                <div class="el-statistic__content"><span class="el-statistic__value">${executorCount}</span></div>
+                            </div>
                         </div>
-                        <span class="progress-description">${I18n.job_dashboard_jobgroup_num_tip}</span>
+                        <p style="margin: 12px 0 0; font-size: var(--el-font-size-extra-small); color: var(--el-text-color-secondary);">${I18n.job_dashboard_jobgroup_num_tip}</p>
                     </div>
                 </div>
             </div>
@@ -78,36 +75,22 @@
         </div>
 
         <#-- 调度报表：时间区间筛选，左侧折线图 + 右侧饼图 -->
-        <div class="row">
-            <div class="col-md-12">
-                <div class="box">
-                    <div class="box-header with-border">
-                        <h3 class="box-title">${I18n.job_dashboard_report}</h3>
-                        <#--<input type="text" class="form-control" id="filterTime" readonly >-->
-
-                        <!-- tools box -->
-                        <div class="pull-right box-tools">
-                            <button type="button" class="btn btn-primary btn-sm daterange pull-right" data-toggle="tooltip" id="filterTime" >
-                                <i class="fa fa-calendar"></i>
-                            </button>
-                            <#--<button type="button" class="btn btn-primary btn-sm pull-right" data-widget="collapse" data-toggle="tooltip" title="" style="margin-right: 5px;" data-original-title="Collapse">
-                                <i class="fa fa-minus"></i>
-                            </button>-->
-                        </div>
-                        <!-- /. tools -->
-
+        <div class="el-card is-always-shadow">
+            <div class="el-card__header" style="display: flex; align-items: center; justify-content: space-between;">
+                <span>${I18n.job_dashboard_report}</span>
+                <button type="button" class="el-button el-button--primary el-button--small" id="filterTime" >
+                    <i class="fa fa-calendar"></i>
+                </button>
+            </div>
+            <div class="el-card__body">
+                <div class="el-row xxl-gutter">
+                    <#-- 左侧折线图 -->
+                    <div class="el-col el-col-xs-24 el-col-md-16">
+                        <div id="lineChart" style="height: 350px;"></div>
                     </div>
-                    <div class="box-body">
-                        <div class="row">
-                            <#-- 左侧折线图 -->
-                            <div class="col-md-8">
-                                <div id="lineChart" style="height: 350px;"></div>
-                            </div>
-                            <#-- 右侧饼图 -->
-                            <div class="col-md-4">
-                                <div id="pieChart" style="height: 350px;"></div>
-                            </div>
-                        </div>
+                    <#-- 右侧饼图 -->
+                    <div class="el-col el-col-xs-24 el-col-md-8">
+                        <div id="pieChart" style="height: 350px;"></div>
                     </div>
                 </div>
             </div>
@@ -115,7 +98,7 @@
 
         <#-- 2-biz end -->
 
-    </section>
+    </main>
 </div>
 
 <!-- 3-script start -->
@@ -243,6 +226,7 @@ $(function () {
                 {
                     name:I18n.joblog_status_suc,
                     type:'line',
+                    smooth: true,
                     stack: 'Total',
                     areaStyle: {normal: {}},
                     data: data.triggerDayCountSucList
@@ -250,6 +234,7 @@ $(function () {
                 {
                     name:I18n.joblog_status_fail,
                     type:'line',
+                    smooth: true,
                     stack: 'Total',
                     label: {
                         normal: {
@@ -263,12 +248,13 @@ $(function () {
                 {
                     name:I18n.joblog_status_running,
                     type:'line',
+                    smooth: true,
                     stack: 'Total',
                     areaStyle: {normal: {}},
                     data: data.triggerDayCountRunningList
                 }
             ],
-            color:['#00A65A', '#c23632', '#F39C12']
+            color: ['#67c23a', '#f56c6c', '#e6a23c']
         };
 
         var lineChart = echarts.init(document.getElementById('lineChart'));
@@ -298,7 +284,7 @@ $(function () {
                 {
                     //name: '分布比例',
                     type: 'pie',
-                    radius : '55%',
+                    radius : ['45%', '68%'],
                     center: ['50%', '60%'],
                     data:[
                         {
@@ -323,7 +309,7 @@ $(function () {
                     }
                 }
             ],
-            color:['#00A65A', '#c23632', '#F39C12']
+            color: ['#67c23a', '#f56c6c', '#e6a23c']
         };
         var pieChart = echarts.init(document.getElementById('pieChart'));
         pieChart.setOption(option);

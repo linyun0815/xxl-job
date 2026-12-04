@@ -5,96 +5,120 @@
 	<#import "../framework/common/common.macro.ftl" as netCommon>
 
 	<!-- 1-style start -->
-	<#-- select2：should before adminlte -->
+	<#-- select2：should before common style -->
 	<link rel="stylesheet" href="${request.contextPath}/static/adminlte/bower_components/select2/select2.min.css">
 	<@netCommon.commonStyle />
 	<link rel="stylesheet" href="${request.contextPath}/static/plugins/bootstrap-table/bootstrap-table.min.css">
 	<!-- 1-style end -->
 
 </head>
-<body class="hold-transition" style="background-color: #ecf0f5;">
-<div class="wrapper">
-	<section class="content">
+<body>
+<div class="el-container xxl-page">
+	<main class="el-main">
 
 		<!-- 2-content start -->
 
 		<#-- 查询区域 -->
-		<div class="box" style="margin-bottom:9px;">
-			<div class="box-body">
-				<div class="row" id="data_filter" >
+		<div class="el-card is-always-shadow">
+			<div class="el-card__body">
+				<div class="el-row xxl-gutter" id="data_filter" >
 
-					<div class="col-xs-3">
-						<div class="input-group">
-							<span class="input-group-addon">${I18n.jobinfo_field_jobgroup}</span>
-							<select class="form-control" id="jobGroup" >
-								<#list JobGroupList as group>
-									<option value="${group.id}" <#if jobGroup==group.id>selected</#if> >${group.name}</option>
-								</#list>
-							</select>
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="jobGroup">${I18n.jobinfo_field_jobgroup}</label>
+							<div class="el-form-item__content">
+								<select class="form-control" id="jobGroup" >
+									<#list JobGroupList as group>
+										<option value="${group.id}" <#if jobGroup==group.id>selected</#if> >${group.name}</option>
+									</#list>
+								</select>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-1">
-						<div class="input-group">
-							<select class="form-control" id="triggerStatus" >
-								<option value="-1" >${I18n.system_all}</option>
-								<option value="0" >${I18n.jobinfo_opt_stop}</option>
-								<option value="1" >${I18n.jobinfo_opt_start}</option>
-							</select>
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="triggerStatus">${I18n.system_status}</label>
+							<div class="el-form-item__content">
+								<select class="form-control" id="triggerStatus" >
+									<option value="-1" >${I18n.system_all}</option>
+									<option value="0" >${I18n.jobinfo_opt_stop}</option>
+									<option value="1" >${I18n.jobinfo_opt_start}</option>
+								</select>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-2">
-						<div class="input-group">
-							<input type="text" class="form-control" id="name" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_jobdesc}" >
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="name">${I18n.jobinfo_field_jobdesc}</label>
+							<div class="el-form-item__content">
+								<div class="el-input">
+									<div class="el-input__wrapper">
+										<input type="text" class="el-input__inner" id="name" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_jobdesc}" >
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-2">
-						<div class="input-group">
-							<input type="text" class="form-control" id="executorHandler" placeholder="${I18n.system_please_input}JobHandler" >
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="executorHandler">JobHandler</label>
+							<div class="el-form-item__content">
+								<div class="el-input">
+									<div class="el-input__wrapper">
+										<input type="text" class="el-input__inner" id="executorHandler" placeholder="${I18n.system_please_input}JobHandler" >
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-2">
-						<div class="input-group">
-							<input type="text" class="form-control" id="author" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_author}" >
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="author">${I18n.jobinfo_field_author}</label>
+							<div class="el-form-item__content">
+								<div class="el-input">
+									<div class="el-input__wrapper">
+										<input type="text" class="el-input__inner" id="author" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_author}" >
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 
-					<div class="col-xs-1">
-						<button class="btn btn-block btn-primary searchBtn" >${I18n.system_search}</button>
-					</div>
-					<div class="col-xs-1">
-						<button class="btn btn-block btn-default resetBtn" >${I18n.system_reset}</button>
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-18">
+						<div class="el-form-item">
+							<div class="el-form-item__content xxl-toolbar">
+								<button class="el-button el-button--primary searchBtn" type="button" >${I18n.system_search}</button>
+								<button class="el-button resetBtn" type="button" >${I18n.system_reset}</button>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 
 		<#-- 数据表格区域 -->
-		<div class="row">
-			<div class="col-xs-12">
-				<div class="box">
-					<div class="box-header pull-left" id="data_operation" >
-						<button class="btn btn-sm btn-info add" type="button"><i class="fa fa-plus" ></i>${I18n.system_opt_add}</button>                        <#-- add -->
-						<button class="btn btn-sm btn-warning selectOnlyOne update" type="button"><i class="fa fa-edit"></i>${I18n.system_opt_edit}</button>    <#-- update -->
-                        <button class="btn btn-sm btn-warning selectOnlyOne glue_ide" type="button">GLUE IDE</button>									        <#-- GLUE IDE：'BEAN' != row.glueType -->
-						<button class="btn btn-sm btn-danger selectOnlyOne delete" type="button"><i class="fa fa-remove "></i>${I18n.system_opt_del}</button>   <#-- delete -->
-						｜
-						<button class="btn btn-sm btn-default selectOnlyOne job_copy" type="button">${I18n.system_opt_copy}</button>
-						<button class="btn btn-sm btn-warning selectOnlyOne job_resume" type="button">${I18n.jobinfo_opt_start}</button>				<#-- 启动 -->
-						<button class="btn btn-sm btn-warning selectOnlyOne job_pause" type="button">${I18n.jobinfo_opt_stop}</button>					<#-- 停止 -->
-						｜
-						<button class="btn btn-sm btn-primary selectOnlyOne job_trigger" type="button">${I18n.jobinfo_opt_run}</button>					<#-- 执行一次 -->
-						<button class="btn btn-sm btn-primary selectOnlyOne job_log" type="button">${I18n.jobinfo_opt_log}</button>						<#-- 执行日志：base_url +'/joblog?jobId='+ row.id -->
-						<button class="btn btn-sm btn-default selectOnlyOne job_registryinfo" type="button">${I18n.jobinfo_opt_registryinfo}</button>	<#-- 注册节点 -->
-						<button class="btn btn-sm btn-default selectOnlyOne job_next_time" type="button">${I18n.jobinfo_opt_next_time}</button>			<#-- 下次执行时间：row.scheduleType == 'CRON' || row.scheduleType == 'FIX_RATE' -->
-					</div>
-					<div class="box-body" >
-						<table id="data_list" class="table table-bordered table-striped" width="100%" >
-							<thead></thead>
-							<tbody></tbody>
-							<tfoot></tfoot>
-						</table>
-					</div>
-				</div>
+		<div class="el-card is-always-shadow">
+			<div class="el-card__header xxl-toolbar" id="data_operation" >
+				<button class="el-button el-button--primary el-button--small add" type="button"><i class="fa fa-plus" ></i>${I18n.system_opt_add}</button>                        <#-- add -->
+				<button class="el-button el-button--warning el-button--small selectOnlyOne update" type="button"><i class="fa fa-edit"></i>${I18n.system_opt_edit}</button>    <#-- update -->
+				<button class="el-button el-button--warning el-button--small selectOnlyOne glue_ide" type="button">GLUE IDE</button>									        <#-- GLUE IDE：'BEAN' != row.glueType -->
+				<button class="el-button el-button--danger el-button--small selectOnlyOne delete" type="button"><i class="fa fa-remove "></i>${I18n.system_opt_del}</button>   <#-- delete -->
+				<div class="el-divider el-divider--vertical"></div>
+				<button class="el-button el-button--small selectOnlyOne job_copy" type="button">${I18n.system_opt_copy}</button>
+				<button class="el-button el-button--warning el-button--small selectOnlyOne job_resume" type="button">${I18n.jobinfo_opt_start}</button>				<#-- 启动 -->
+				<button class="el-button el-button--warning el-button--small selectOnlyOne job_pause" type="button">${I18n.jobinfo_opt_stop}</button>					<#-- 停止 -->
+				<div class="el-divider el-divider--vertical"></div>
+				<button class="el-button el-button--primary el-button--small selectOnlyOne job_trigger" type="button">${I18n.jobinfo_opt_run}</button>					<#-- 执行一次 -->
+				<button class="el-button el-button--primary el-button--small selectOnlyOne job_log" type="button">${I18n.jobinfo_opt_log}</button>						<#-- 执行日志：base_url +'/joblog?jobId='+ row.id -->
+				<button class="el-button el-button--small selectOnlyOne job_registryinfo" type="button">${I18n.jobinfo_opt_registryinfo}</button>	<#-- 注册节点 -->
+				<button class="el-button el-button--small selectOnlyOne job_next_time" type="button">${I18n.jobinfo_opt_next_time}</button>			<#-- 下次执行时间：row.scheduleType == 'CRON' || row.scheduleType == 'FIX_RATE' -->
+			</div>
+			<div class="el-card__body" >
+				<table id="data_list" class="table table-striped" width="100%" >
+					<thead></thead>
+					<tbody></tbody>
+					<tfoot></tfoot>
+				</table>
 			</div>
 		</div>
 
@@ -108,10 +132,10 @@
 					<div class="modal-body">
 						<form class="form-horizontal form" role="form" >
 
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_base}</p>    <#-- 基础信息 -->
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_jobgroup}<font color="red">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_base}</span></div>    <#-- 基础信息 -->
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_jobgroup}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="jobGroup" >
 										<#list JobGroupList as group>
 											<option value="${group.id}" <#if jobGroup==group.id>selected</#if> >${group.name}</option>
@@ -119,74 +143,73 @@
 									</select>
 								</div>
 
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_jobdesc}<font color="red">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_jobdesc}" maxlength="50" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_jobdesc}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_jobdesc}" maxlength="50" ></div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_author}<font color="red">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="author" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_author}" maxlength="50" ></div>
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_alarmemail}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="alarmEmail" placeholder="${I18n.jobinfo_field_alarmemail_placeholder}" maxlength="100" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_author}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="author" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_author}" maxlength="50" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_alarmemail}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="alarmEmail" placeholder="${I18n.jobinfo_field_alarmemail_placeholder}" maxlength="100" ></div>
 							</div>
 
-							<br>
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_schedule}</p>    <#-- 调度 -->
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_schedule}</span></div>    <#-- 调度 -->
 							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.schedule_type}<font color="red">*</font></label>
-								<div class="col-sm-4">
-									<select class="form-control scheduleType" name="scheduleType" >
-										<#list ScheduleTypeEnum as item>
-											<option value="${item}" <#if 'CRON' == item >selected</#if> >${item.title}</option>
-										</#list>
-									</select>
+								<div class="el-row xxl-gutter">
+									<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.schedule_type}<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8">
+										<select class="form-control scheduleType" name="scheduleType" >
+											<#list ScheduleTypeEnum as item>
+												<option value="${item}" <#if 'CRON' == item >selected</#if> >${item.title}</option>
+											</#list>
+										</select>
+									</div>
 								</div>
 
 								<input type="hidden" name="scheduleConf" />
-								<div class="schedule_conf schedule_conf_NONE" style="display: none" >
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_NONE" style="display: none" >
 								</div>
-								<div class="schedule_conf schedule_conf_CRON" >
-									<label for="lastname" class="col-sm-2 control-label">Cron<font color="red">*</font></label>
-									<div class="col-sm-4"><input type="text" class="form-control" name="schedule_conf_CRON" placeholder="${I18n.system_please_input}Cron" maxlength="128" ></div>
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_CRON" >
+									<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">Cron<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="schedule_conf_CRON" placeholder="${I18n.system_please_input}Cron" maxlength="128" ></div>
 								</div>
-								<div class="schedule_conf schedule_conf_FIX_RATE" style="display: none" >
-									<label for="lastname" class="col-sm-2 control-label">${I18n.schedule_type_fix_rate}<font color="red">*</font></label>
-									<div class="col-sm-4"><input type="text" class="form-control" name="schedule_conf_FIX_RATE" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_FIX_RATE" style="display: none" >
+									<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.schedule_type_fix_rate}<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="schedule_conf_FIX_RATE" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
 								</div>
-								<div class="schedule_conf schedule_conf_FIX_DELAY" style="display: none" >
-									<label for="lastname" class="col-sm-2 control-label">${I18n.schedule_type_fix_delay}<font color="red">*</font></label>
-									<div class="col-sm-4"><input type="text" class="form-control" name="schedule_conf_FIX_DELAY" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_FIX_DELAY" style="display: none" >
+									<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.schedule_type_fix_delay}<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="schedule_conf_FIX_DELAY" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
 								</div>
 							</div>
 
-							<br>
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_job}</p>    <#-- 任务配置 -->
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_job}</span></div>    <#-- 任务配置 -->
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_gluetype}<font color="red">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_gluetype}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control glueType" name="glueType" >
 										<#list GlueTypeEnum as item>
 											<option value="${item}" >${item.desc}</option>
 										</#list>
 									</select>
 								</div>
-								<label for="firstname" class="col-sm-2 control-label">JobHandler<font color="red">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="executorHandler" placeholder="${I18n.system_please_input}JobHandler" maxlength="100" ></div>
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">JobHandler<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="executorHandler" placeholder="${I18n.system_please_input}JobHandler" maxlength="100" ></div>
 							</div>
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorparam}<font color="black">*</font></label>
-								<div class="col-sm-10">
-									<textarea class="textarea form-control" name="executorParam" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_executorparam}" maxlength="2048" style="height: 70px; line-height: 1.2;"></textarea>
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorparam}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-20">
+									<textarea class="textarea form-control" name="executorParam" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_executorparam}" maxlength="2048" style="height: 70px;" ></textarea>
 								</div>
 							</div>
 
-							<br>
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_advanced}</p>    <#-- 高级配置 -->
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_advanced}</span></div>    <#-- 高级配置 -->
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorRouteStrategy}<font color="black">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorRouteStrategy}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="executorRouteStrategy" >
 										<#list ExecutorRouteStrategyEnum as item>
 											<option value="${item}" >${item.title}</option>
@@ -194,13 +217,13 @@
 									</select>
 								</div>
 
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_childJobId}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="childJobId" placeholder="${I18n.jobinfo_field_childJobId_placeholder}" maxlength="100" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_childJobId}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="childJobId" placeholder="${I18n.jobinfo_field_childJobId_placeholder}" maxlength="100" ></div>
 							</div>
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.misfire_strategy}<font color="black">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.misfire_strategy}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="misfireStrategy" >
 										<#list MisfireStrategyEnum as item>
 											<option value="${item}" <#if 'DO_NOTHING' == item >selected</#if> >${item.title}</option>
@@ -208,8 +231,8 @@
 									</select>
 								</div>
 
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorBlockStrategy}<font color="black">*</font></label>
-								<div class="col-sm-4">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorBlockStrategy}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="executorBlockStrategy" >
 										<#list ExecutorBlockStrategyEnum as item>
 											<option value="${item}" >${item.title}</option>
@@ -218,19 +241,17 @@
 								</div>
 							</div>
 
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_timeout}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="executorTimeout" placeholder="${I18n.jobinfo_field_executorTimeout_placeholder}" maxlength="6" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorFailRetryCount}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="executorFailRetryCount" placeholder="${I18n.jobinfo_field_executorFailRetryCount_placeholder}" maxlength="4" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_timeout}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="executorTimeout" placeholder="${I18n.jobinfo_field_executorTimeout_placeholder}" maxlength="6" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorFailRetryCount}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="executorFailRetryCount" placeholder="${I18n.jobinfo_field_executorFailRetryCount_placeholder}" maxlength="4" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
 							</div>
 
-							<hr>
-							<div class="form-group">
-								<div class="col-sm-offset-4 col-sm-4">
-									<button type="submit" class="btn btn-primary"  >${I18n.system_save}</button>
-									<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-								</div>
+							<div class="el-divider el-divider--horizontal"></div>
+							<div class="xxl-toolbar" style="justify-content: center;" >
+								<button type="submit" class="el-button el-button--primary"  >${I18n.system_save}</button>
+								<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
 							</div>
 
 <input type="hidden" name="glueRemark" value="GLUE代码初始化" >
@@ -290,21 +311,20 @@ exit(0)
 import time
 import sys
 
-print "xxl-job: hello python"
+print "xxl-job: hello python2"
 
 print "${I18n.jobinfo_script_location}：", sys.argv[0]
 print "${I18n.jobinfo_field_executorparam}：", sys.argv[1]
 print "${I18n.jobinfo_shard_index}：", sys.argv[2]
 print "${I18n.jobinfo_shard_total}：", sys.argv[3]
 <#--for i in range(1, len(sys.argv)):
-	time.sleep(1)
-	print "参数", i, sys.argv[i]-->
+	print "参数", i, "=", sys.argv[i]-->
 
 print "Good bye!"
 exit(0)
 <#--
 import logging
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(level=logging.INFO)
 logging.info("脚本文件：" + sys.argv[0])
 -->
 </textarea>
@@ -334,7 +354,7 @@ console.log("${I18n.jobinfo_field_executorparam}: " + arguments[2])
 console.log("${I18n.jobinfo_shard_index}: " + arguments[3])
 console.log("${I18n.jobinfo_shard_total}: " + arguments[4])
 <#--for (var i = 2; i < arguments.length; i++){
-	console.log("参数 %s = %s", (i-1), arguments[i]);
+	console.log("参数 %s = %s", i, arguments[i])
 }-->
 
 console.log("Good bye!")
@@ -368,10 +388,10 @@ exit 0
 					<div class="modal-body">
 						<form class="form-horizontal form" role="form" >
 
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_base}</p>    <#-- 基础信息 -->
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_jobgroup}<font color="red">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_base}</span></div>    <#-- 基础信息 -->
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_jobgroup}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="jobGroup" >
 										<#list JobGroupList as group>
 											<option value="${group.id}" >${group.name}</option>
@@ -379,74 +399,73 @@ exit 0
 									</select>
 								</div>
 
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_jobdesc}<font color="red">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_jobdesc}" maxlength="50" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_jobdesc}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_jobdesc}" maxlength="50" ></div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_author}<font color="red">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="author" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_author}" maxlength="50" ></div>
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_alarmemail}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="alarmEmail" placeholder="${I18n.jobinfo_field_alarmemail_placeholder}" maxlength="100" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_author}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="author" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_author}" maxlength="50" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_alarmemail}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="alarmEmail" placeholder="${I18n.jobinfo_field_alarmemail_placeholder}" maxlength="100" ></div>
 							</div>
 
-							<br>
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_schedule}</p>    <#-- 调度配置 -->
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_schedule}</span></div>    <#-- 调度配置 -->
 							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.schedule_type}<font color="red">*</font></label>
-								<div class="col-sm-4">
-									<select class="form-control scheduleType" name="scheduleType" >
-										<#list ScheduleTypeEnum as item>
-											<option value="${item}" >${item.title}</option>
-										</#list>
-									</select>
+								<div class="el-row xxl-gutter">
+									<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.schedule_type}<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8">
+										<select class="form-control scheduleType" name="scheduleType" >
+											<#list ScheduleTypeEnum as item>
+												<option value="${item}" >${item.title}</option>
+											</#list>
+										</select>
+									</div>
 								</div>
 
 								<input type="hidden" name="scheduleConf" />
-								<div class="schedule_conf schedule_conf_NONE" style="display: none" >
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_NONE" style="display: none" >
 								</div>
-								<div class="schedule_conf schedule_conf_CRON" >
-									<label for="lastname" class="col-sm-2 control-label">Cron<font color="red">*</font></label>
-									<div class="col-sm-4"><input type="text" class="form-control" name="schedule_conf_CRON" placeholder="${I18n.system_please_input}Cron" maxlength="128" ></div>
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_CRON" >
+									<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">Cron<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="schedule_conf_CRON" placeholder="${I18n.system_please_input}Cron" maxlength="128" ></div>
 								</div>
-								<div class="schedule_conf schedule_conf_FIX_RATE" style="display: none" >
-									<label for="lastname" class="col-sm-2 control-label">${I18n.schedule_type_fix_rate}<font color="red">*</font></label>
-									<div class="col-sm-4"><input type="text" class="form-control" name="schedule_conf_FIX_RATE" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_FIX_RATE" style="display: none" >
+									<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.schedule_type_fix_rate}<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="schedule_conf_FIX_RATE" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
 								</div>
-								<div class="schedule_conf schedule_conf_FIX_DELAY" style="display: none" >
-									<label for="lastname" class="col-sm-2 control-label">${I18n.schedule_type_fix_delay}<font color="red">*</font></label>
-									<div class="col-sm-4"><input type="text" class="form-control" name="schedule_conf_FIX_DELAY" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+								<div class="el-row xxl-gutter schedule_conf schedule_conf_FIX_DELAY" style="display: none" >
+									<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.schedule_type_fix_delay}<font color="red">*</font></label>
+									<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="schedule_conf_FIX_DELAY" placeholder="${I18n.system_please_input} （ Second ）" maxlength="10" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
 								</div>
 							</div>
 
-							<br>
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_job}</p>    <#-- 任务配置 -->
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_job}</span></div>    <#-- 任务配置 -->
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_gluetype}<font color="red">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_gluetype}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control glueType" name="glueType" disabled >
 										<#list GlueTypeEnum as item>
 											<option value="${item}" >${item.desc}</option>
 										</#list>
 									</select>
 								</div>
-								<label for="firstname" class="col-sm-2 control-label">JobHandler<font color="red">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="executorHandler" placeholder="${I18n.system_please_input}JobHandler" maxlength="100" ></div>
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">JobHandler<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="executorHandler" placeholder="${I18n.system_please_input}JobHandler" maxlength="100" ></div>
 							</div>
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorparam}<font color="black">*</font></label>
-								<div class="col-sm-10">
-									<textarea class="textarea form-control" name="executorParam" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_executorparam}" maxlength="2048" style="height: 70px; line-height: 1.2;"></textarea>
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorparam}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-20">
+									<textarea class="textarea form-control" name="executorParam" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_executorparam}" maxlength="2048" style="height: 70px;" ></textarea>
 								</div>
 							</div>
 
-							<br>
-							<p style="margin: 0 0 10px;text-align: left;border-bottom: 1px solid #e5e5e5;color: gray;">${I18n.jobinfo_conf_advanced}</p>    <#-- 高级配置 -->
+							<div class="el-divider el-divider--horizontal"><span class="el-divider__text">${I18n.jobinfo_conf_advanced}</span></div>    <#-- 高级配置 -->
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorRouteStrategy}<font color="red">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorRouteStrategy}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="executorRouteStrategy" >
 										<#list ExecutorRouteStrategyEnum as item>
 											<option value="${item}" >${item.title}</option>
@@ -454,22 +473,22 @@ exit 0
 									</select>
 								</div>
 
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_childJobId}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="childJobId" placeholder="${I18n.jobinfo_field_childJobId_placeholder}" maxlength="100" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_childJobId}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="childJobId" placeholder="${I18n.jobinfo_field_childJobId_placeholder}" maxlength="100" ></div>
 							</div>
 
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.misfire_strategy}<font color="black">*</font></label>
-								<div class="col-sm-4">
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.misfire_strategy}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="misfireStrategy" >
 										<#list MisfireStrategyEnum as item>
-											<option value="${item}" <#if 'DO_NOTHING' == item >selected</#if> >${item.title}</option>
+											<option value="${item}" >${item.title}</option>
 										</#list>
 									</select>
 								</div>
 
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorBlockStrategy}<font color="red">*</font></label>
-								<div class="col-sm-4">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorBlockStrategy}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8">
 									<select class="form-control" name="executorBlockStrategy" >
 										<#list ExecutorBlockStrategyEnum as item>
 											<option value="${item}" >${item.title}</option>
@@ -478,20 +497,18 @@ exit 0
 								</div>
 							</div>
 
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_timeout}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="executorTimeout" placeholder="${I18n.jobinfo_field_executorTimeout_placeholder}" maxlength="6" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorFailRetryCount}<font color="black">*</font></label>
-								<div class="col-sm-4"><input type="text" class="form-control" name="executorFailRetryCount" placeholder="${I18n.jobinfo_field_executorFailRetryCount_placeholder}" maxlength="4" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_timeout}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="executorTimeout" placeholder="${I18n.jobinfo_field_executorTimeout_placeholder}" maxlength="6" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-4 control-label">${I18n.jobinfo_field_executorFailRetryCount}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-8"><input type="text" class="form-control" name="executorFailRetryCount" placeholder="${I18n.jobinfo_field_executorFailRetryCount_placeholder}" maxlength="4" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')" ></div>
 							</div>
 
-							<hr>
-							<div class="form-group">
-								<div class="col-sm-offset-4 col-sm-4">
-									<button type="submit" class="btn btn-primary"  >${I18n.system_save}</button>
-									<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-									<input type="hidden" name="id" >
-								</div>
+							<div class="el-divider el-divider--horizontal"></div>
+							<div class="xxl-toolbar" style="justify-content: center;" >
+								<button type="submit" class="el-button el-button--primary"  >${I18n.system_save}</button>
+								<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
+								<input type="hidden" name="id" >
 							</div>
 
 						</form>
@@ -509,25 +526,23 @@ exit 0
 					</div>
 					<div class="modal-body">
 						<form class="form-horizontal form" role="form" >
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobinfo_field_executorparam}<font color="black">*</font></label>
-								<div class="col-sm-9">
-									<textarea class="textarea form-control" name="executorParam" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_executorparam}" maxlength="2048" style="height: 70px; line-height: 1.2;"></textarea>
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobinfo_field_executorparam}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
+									<textarea class="textarea form-control" name="executorParam" placeholder="${I18n.system_please_input}${I18n.jobinfo_field_executorparam}" maxlength="2048" style="height: 70px;" ></textarea>
 								</div>
 							</div>
-							<div class="form-group">
-								<label for="firstname" class="col-sm-2 control-label">${I18n.jobgroup_field_registryList}<font color="black">*</font></label>
-								<div class="col-sm-9">
-									<textarea class="textarea form-control" name="addressList" placeholder="${I18n.jobinfo_opt_run_tips}" maxlength="512" style="height: 63px; line-height: 1.2;"></textarea>
+							<div class="el-row xxl-gutter form-group">
+								<label for="firstname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_registryList}<font color="black">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
+									<textarea class="textarea form-control" name="addressList" placeholder="${I18n.jobinfo_opt_run_tips}" maxlength="512" style="height: 63px;" ></textarea>
 								</div>
 							</div>
-							<hr>
-							<div class="form-group">
-								<div class="col-sm-offset-4 col-sm-4">
-									<button type="button" class="btn btn-primary ok" >${I18n.system_save}</button>
-									<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-									<input type="hidden" name="id" >
-								</div>
+							<div class="el-divider el-divider--horizontal"></div>
+							<div class="xxl-toolbar" style="justify-content: center;" >
+								<button type="button" class="el-button el-button--primary ok" >${I18n.system_save}</button>
+								<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
+								<input type="hidden" name="id" >
 							</div>
 						</form>
 					</div>
@@ -537,7 +552,7 @@ exit 0
 
 		<!-- 2-content end -->
 
-	</section>
+	</main>
 </div>
 
 <!-- 3-script start -->
@@ -545,9 +560,9 @@ exit 0
 <script src="${request.contextPath}/static/plugins/bootstrap-table/bootstrap-table.min.js"></script>
 <script src="${request.contextPath}/static/plugins/bootstrap-table/locale/<#if I18n.admin_i18n?? && I18n.admin_i18n == 'en'>bootstrap-table-en-US.min.js<#else>bootstrap-table-zh-CN.min.js</#if>"></script>
 <#-- admin table -->
-<script src="${request.contextPath}/static/framework/admin.table.js"></script>
+<script src="${request.contextPath}/static/framework/admin.table.js?v=${I18n.admin_static_version}"></script>
 <#-- admin util -->
-<script src="${request.contextPath}/static/framework/admin.util.js"></script>
+<script src="${request.contextPath}/static/framework/admin.util.js?v=${I18n.admin_static_version}"></script>
 <#-- moment -->
 <script src="${request.contextPath}/static/adminlte/bower_components/moment/moment.min.js"></script>
 <#-- select2 -->
@@ -677,9 +692,9 @@ exit 0
 					formatter: function(value, row, index) {
 						// 调度状态：0-停止，1-运行
 						if (1 == value) {
-							return '<small class="label label-success" >RUNNING</small>';
+							return '<span class="el-tag el-tag--success" >RUNNING</span>';
 						} else {
-							return '<small class="label label-default" >STOP</small>';
+							return '<span class="el-tag el-tag--info" >STOP</span>';
 						}
 						return value;
 					}
@@ -927,7 +942,7 @@ exit 0
 					var html = '<div>';
 					if (data.code == 200 && data.data.registryList) {
 						for (var index in data.data.registryList) {
-							html += (parseInt(index)+1) + '. <span class="badge bg-green" >' + data.data.registryList[index] + '</span><br>';
+							html += (parseInt(index)+1) + '. <span class="el-tag el-tag--success" >' + data.data.registryList[index] + '</span><br>';
 						}
 					}
 					html += '</div>';

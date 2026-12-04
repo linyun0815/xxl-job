@@ -9,18 +9,15 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-<#-- css -->
+<#-- element plus：布局体系与设计令牌 -->
+<link rel="stylesheet" href="${request.contextPath}/static/plugins/element-plus/index.css?v=2.14.9">
+<#-- bootstrap：modal / dropdown / table 等 jQuery 插件依赖 -->
 <link rel="stylesheet" href="${request.contextPath}/static/adminlte/bower_components/bootstrap/css/bootstrap.min.css">
 <link rel="stylesheet" href="${request.contextPath}/static/adminlte/bower_components/font-awesome/css/font-awesome.min.css">
-<link rel="stylesheet" href="${request.contextPath}/static/adminlte/bower_components/Ionicons/css/ionicons.min.css">
-<link rel="stylesheet" href="${request.contextPath}/static/adminlte/dist/css/AdminLTE.min.css">
-<link rel="stylesheet" href="${request.contextPath}/static/adminlte/dist/css/skins/_all-skins.min.css">
-<!--[if lt IE 9]>
-<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-<![endif]-->
 <link rel="stylesheet" href="${request.contextPath}/static/plugins/nprogress/nprogress.css">
-<link rel="stylesheet" href="${request.contextPath}/static/framework/admin.dialog.css">
+<link rel="stylesheet" href="${request.contextPath}/static/framework/admin.dialog.css?v=${I18n.admin_static_version}">
+<#-- 页面画布与第三方组件适配 -->
+<link rel="stylesheet" href="${request.contextPath}/static/framework/admin.widget.css?v=${I18n.admin_static_version}">
 
 </#macro>
 
@@ -29,14 +26,11 @@
 
 <script src="${request.contextPath}/static/adminlte/bower_components/jquery/jquery.min.js"></script>
 <script src="${request.contextPath}/static/adminlte/bower_components/bootstrap/js/bootstrap.min.js"></script>
-<script src="${request.contextPath}/static/adminlte/dist/js/adminlte.min.js"></script>
-<script src="${request.contextPath}/static/adminlte/bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-<script src="${request.contextPath}/static/adminlte/bower_components/fastclick/fastclick.js"></script>
 <script src="${request.contextPath}/static/plugins/jquery/jquery.validate.min.js"></script>
 <script src="${request.contextPath}/static/plugins/layer/layer.js"></script>
 <script src="${request.contextPath}/static/plugins/nprogress/nprogress.js"></script>
 <script src="${request.contextPath}/static/plugins/fullscreen/jquery.fullscreen.js"></script>
-<script src="${request.contextPath}/static/framework/admin.dialog.js"></script>
+<script src="${request.contextPath}/static/framework/admin.dialog.js?v=${I18n.admin_static_version}"></script>
 <script>
 	// init page param
 	var base_url = '${request.contextPath}';

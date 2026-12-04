@@ -6,94 +6,72 @@
 
 	<!-- 1-style start -->
 	<@netCommon.commonStyle />
+	<link rel="stylesheet" href="${request.contextPath}/static/framework/admin.shell.css?v=${I18n.admin_static_version}">
 	<link rel="stylesheet" href="${request.contextPath}/static/plugins/codemirror/lib/codemirror.css">
 	<link rel="stylesheet" href="${request.contextPath}/static/plugins/codemirror/addon/hint/show-hint.css">
 	<title>${I18n.admin_name}</title>
-	<style type="text/css" >
-		.CodeMirror {
-			font-size:16px;
-			width: 100%;
-			height: 100%;
-			/*bottom: 0;
-            top: 0px;*/
-			position: absolute;
-		}
-	</style>
 	<!-- 1-style end -->
 
 </head>
-<body class="hold-transition skin-blue layout-top-nav" >
-<div class="wrapper" >
+<body class="skin-blue">
+<div class="el-container is-vertical xxl-app">
 
 	<!-- 2-header start -->
-	<header class="main-header">
-		<nav class="navbar navbar-static-top">
-			<div class="container">
+	<header class="el-header xxl-header">
 
-				<#-- icon -->
-				<div class="navbar-header">
-					<a class="navbar-brand" href="javascript:void(0);" ><b>Web</b>IDE</a>
-					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
-						<i class="fa fa-bars"></i>
-					</button>
-				</div>
+		<#-- icon -->
+		<span class="xxl-header__brand">
+			<span class="el-avatar" style="--el-avatar-size: 28px; --el-avatar-bg-color: var(--el-color-primary); --el-avatar-text-size: 12px;">IDE</span>
+			<span>WebIDE</span>
+		</span>
 
-				<#-- left nav -->
-				<div class="collapse navbar-collapse pull-left" id="navbar-collapse">
-					<ul class="nav navbar-nav">
-						<li class="active" >
-							<a href="javascript:;">${I18n.jobinfo_job}：${jobInfo.name} ｜<#list GlueTypeEnum as item><#if item == jobInfo.glueType>${item.desc}</#if></#list></a>
-						</li>
-					</ul>
-				</div>
+		<#-- job info -->
+		<span class="xxl-header__title">
+			${I18n.jobinfo_job}：${jobInfo.name} ｜<#list GlueTypeEnum as item><#if item == jobInfo.glueType>${item.desc}</#if></#list>
+		</span>
 
-				<#-- right nav -->
-				<div class="navbar-custom-menu">
-					<ul class="nav navbar-nav">
-						<li class="dropdown">
-							<a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">${I18n.jobinfo_glue_rollback} <span class="caret"></span></a>
-							<ul class="dropdown-menu" role="menu">
-								<li <#if jobLogGlues?exists && jobLogGlues?size gt 0 >style="display: none;"</#if> >
-									<a href="javascript:;" class="source_version" version="version_now" glueType="${jobInfo.glueType}" >
-										<#list GlueTypeEnum as item><#if item == jobInfo.glueType>${item.desc}</#if></#list>： ${jobInfo.glueRemark}
-									</a>
-								</li>
-								<textarea id="version_now" style="display:none;" >${jobInfo.glueSource}</textarea>
-								<#if jobLogGlues?exists && jobLogGlues?size gt 0 >
-									<#list jobLogGlues as glue>
-										<li>
-											<a href="javascript:;" class="source_version" version="version_${glue.id}" glueType="${glue.glueType}" >
-												${glue.addTime?string["yyyy-MM-dd HH:mm:ss"]}： ${glue.glueRemark}
-											</a>
-										</li>
-										<textarea id="version_${glue.id}" style="display:none;" >${glue.glueSource}</textarea>
-									</#list>
-								</#if>
-							</ul>
-						</li>
-						<li id="save" >
-							<a href="javascript:;" >
-								<i class="fa fa-fw fa-save" ></i>
-								${I18n.system_save}
-							</a>
-						</li>
-						<li>
-							<a href="javascript:window.close();" >
-								<i class="fa fa-fw fa-close" ></i>
-								${I18n.system_close}
-							</a>
-						</li>
-					</ul>
-				</div>
-
+		<#-- right nav -->
+		<div class="xxl-header__right">
+			<div class="dropdown">
+				<button type="button" class="el-button el-button--small dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+					${I18n.jobinfo_glue_rollback} <i class="fa fa-caret-down"></i>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-right" role="menu">
+					<li <#if jobLogGlues?exists && jobLogGlues?size gt 0 >style="display: none;"</#if> >
+						<a href="javascript:;" class="source_version" version="version_now" glueType="${jobInfo.glueType}" >
+							<#list GlueTypeEnum as item><#if item == jobInfo.glueType>${item.desc}</#if></#list>： ${jobInfo.glueRemark}
+						</a>
+					</li>
+					<textarea id="version_now" style="display:none;" >${jobInfo.glueSource}</textarea>
+					<#if jobLogGlues?exists && jobLogGlues?size gt 0 >
+						<#list jobLogGlues as glue>
+							<li>
+								<a href="javascript:;" class="source_version" version="version_${glue.id}" glueType="${glue.glueType}" >
+									${glue.addTime?string["yyyy-MM-dd HH:mm:ss"]}： ${glue.glueRemark}
+								</a>
+							</li>
+							<textarea id="version_${glue.id}" style="display:none;" >${glue.glueSource}</textarea>
+						</#list>
+					</#if>
+				</ul>
 			</div>
-		</nav>
+
+			<button type="button" class="el-button el-button--primary el-button--small" id="save" >
+				<i class="fa fa-fw fa-save" ></i>
+				${I18n.system_save}
+			</button>
+			<button type="button" class="el-button el-button--small" onclick="window.close();" >
+				<i class="fa fa-fw fa-close" ></i>
+				${I18n.system_close}
+			</button>
+		</div>
+
 	</header>
 	<!-- 2-header end -->
 
 	<!-- 3-content start -->
-	<div class="content-wrapper" id="ideWindow" >
-	</div>
+	<main class="el-main xxl-main" id="ideWindow" >
+	</main>
 
 	<!-- 保存.模态框 -->
 	<div class="modal fade" id="saveModal" tabindex="-1" role="dialog"  aria-hidden="true">
@@ -104,16 +82,14 @@
 				</div>
 				<div class="modal-body">
 					<div class="form-horizontal form" role="form" >
-						<div class="form-group">
-							<label for="lastname" class="col-sm-2 control-label">${I18n.jobinfo_glue_remark}<font color="red">*</font></label>
-							<div class="col-sm-9"><input type="text" class="form-control" id="glueRemark" placeholder="${I18n.system_please_input}${I18n.jobinfo_glue_remark}" maxlength="64" ></div>
+						<div class="el-row xxl-gutter form-group">
+							<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobinfo_glue_remark}<font color="red">*</font></label>
+							<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" id="glueRemark" placeholder="${I18n.system_please_input}${I18n.jobinfo_glue_remark}" maxlength="64" ></div>
 						</div>
-						<hr>
-						<div class="form-group">
-							<div class="col-sm-offset-4 col-sm-4">
-								<button type="button" class="btn btn-primary ok" >${I18n.system_save}</button>
-								<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-							</div>
+						<div class="el-divider el-divider--horizontal"></div>
+						<div class="xxl-toolbar" style="justify-content: center;" >
+							<button type="button" class="el-button el-button--primary ok" >${I18n.system_save}</button>
+							<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
 						</div>
 					</div>
 				</div>
@@ -123,15 +99,8 @@
 	<!-- 3-content end -->
 
 	<!-- 4-footer start -->
-	<footer class="main-footer">
-		Powered by <b>XXL-JOB</b> ${I18n.admin_version}
-		<div class="pull-right hidden-xs">
-			<strong>Copyright &copy; 2015-${.now?string('yyyy')} &nbsp;
-				<a href="https://www.xuxueli.com/" target="_blank" >xuxueli</a>
-				&nbsp;
-				<a href="https://github.com/xuxueli/xxl-job" target="_blank" >github</a>
-			</strong><!-- All rights reserved. -->
-		</div>
+	<footer class="el-footer xxl-footer">
+		<span>Powered by <b>XXL-JOB</b> ${I18n.admin_version}</span>
 	</footer>
 	<!-- 4-footer end -->
 
@@ -168,7 +137,7 @@
 
 <#-- script -->
 <@netCommon.commonScript />
-<script src="${request.contextPath}/static/framework/admin.setting.js?v=${I18n.admin_version}"></script>
+<script src="${request.contextPath}/static/framework/admin.setting.js?v=${I18n.admin_static_version}"></script>
 <#-- glue ide -->
 <script src="${request.contextPath}/static/plugins/codemirror/lib/codemirror.js"></script>
 <script src="${glueTypeModeSrc}"></script>

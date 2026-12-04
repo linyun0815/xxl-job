@@ -6,7 +6,8 @@
 * 2、updatePwd：      修改密码
 * 3、slideToTop：     回到顶部
 * 4、change skin：    切换皮肤
-* 5、menu/sidebar-toggle： 菜单/侧边来，展示切换
+* 5、menu：           目录展开/收起、激活项父级展开
+* 6、sidebar：        侧边栏收展（桌面端）/ 抽屉（md 断点以下）
 *
 * @author       xuxueli
 * @repository   https://github.com/xuxueli/xxl-boot
@@ -61,20 +62,19 @@ $(function(){
                     </div>
                     <div class="modal-body">
                         <form class="form-horizontal form" role="form" >
-                            <div class="form-group">
-                                <label for="lastname" class="col-sm-2 control-label">` + I18n.change_pwd_field_oldpwd +`<font color="red">*</font></label>
-                                <div class="col-sm-9"><input type="text" class="form-control" name="oldPassword" placeholder="` + I18n.system_please_input + I18n.change_pwd_field_oldpwd + `" maxlength="20" ></div>
+                            <div class="el-row form-group">
+                                <label class="el-col el-col-xs-24 el-col-sm-6 control-label">` + I18n.change_pwd_field_oldpwd +`<font color="red">*</font></label>
+                                <div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="oldPassword" placeholder="` + I18n.system_please_input + I18n.change_pwd_field_oldpwd + `" maxlength="20" ></div>
                             </div>
-                            <div class="form-group">
-                                <label for="lastname" class="col-sm-2 control-label">` + I18n.change_pwd_field_newpwd +` <font color="red">*</font></label>
-                                <div class="col-sm-9"><input type="text" class="form-control" name="password" placeholder="` + I18n.system_please_input + I18n.change_pwd_field_newpwd + `" maxlength="20" ></div>
+                            <div class="el-row form-group">
+                                <label class="el-col el-col-xs-24 el-col-sm-6 control-label">` + I18n.change_pwd_field_newpwd +` <font color="red">*</font></label>
+                                <div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="password" placeholder="` + I18n.system_please_input + I18n.change_pwd_field_newpwd + `" maxlength="20" ></div>
                             </div>
-                            
-                            <div class="form-group" style="text-align:center;border-top: 1px solid #e4e4e4;" >
-                                <div style="margin-top: 10px;" >
-                                    <button type="submit" class="btn btn-primary"  >` + I18n.system_save +`</button>
-                                    <button type="button" class="btn btn-default" data-dismiss="modal">` + I18n.system_cancel +`</button>
-                                </div>
+
+                            <div class="el-divider el-divider--horizontal"></div>
+                            <div class="xxl-toolbar" style="justify-content: center;" >
+                                <button type="submit" class="el-button el-button--primary"  >` + I18n.system_save +`</button>
+                                <button type="button" class="el-button" data-dismiss="modal">` + I18n.system_cancel +`</button>
                             </div>
                         </form>
                     </div>
@@ -82,7 +82,7 @@ $(function(){
             </div>
         </div>
     `);
-    $('.wrapper').append(updatePwd);
+    $('body').append(updatePwd);
 
     /**
      * updatePwd
@@ -110,7 +110,7 @@ $(function(){
                 rangelength : "密码长度限制为4~50"
             },
             password : {
-                required : I18n.system_please_input +I18n.change_pwd_field_newpwd,
+                required : I18n.system_please_input + I18n.change_pwd_field_newpwd,
                 rangelength : "密码长度限制为4~50"
             }
         },
@@ -160,34 +160,10 @@ $(function(){
     // ---------------------- slideToTop ----------------------
 
     /**
-     * slideToTop Html
+     * slideToTop Html（Element Plus el-backtop）
      */
-    var slideToTop = $("<div />");
-    slideToTop.html('<i class="fa fa-chevron-up"></i>');
-    slideToTop.css({
-        position: 'fixed',
-        bottom: '20px',
-        right: '25px',
-        width: '40px',
-        height: '40px',
-        color: '#eee',
-        'font-size': '',
-        'line-height': '40px',
-        'text-align': 'center',
-        'background-color': '#222d32',
-        cursor: 'pointer',
-        'border-radius': '5px',
-        'z-index': '99999',
-        opacity: '.7',
-        'display': 'none'
-    });
-    slideToTop.on('mouseenter', function () {
-        $(this).css('opacity', '1');
-    });
-    slideToTop.on('mouseout', function () {
-        $(this).css('opacity', '.7');
-    });
-    $('.wrapper').append(slideToTop);
+    var slideToTop = $('<div class="el-backtop" style="right: 20px; bottom: 20px; display: none;"><i class="fa fa-chevron-up el-backtop__icon"></i></div>');
+    $('body').append(slideToTop);
     $(window).scroll(function () {
         if ($(window).scrollTop() >= 150) {
             if (!$(slideToTop).is(':visible')) {
@@ -222,137 +198,54 @@ $(function(){
                         <h4 class="modal-title" >` + I18n.change_skin +`</h4>
                     </div>
                     <div class="modal-body">
-                        <!-- 主题列表 -->
-                        <ul class="list-unstyled clearfix" >
-                            <!-- level 1 -->
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin='skin-blue' style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px; background: #367fa9"></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-light-blue'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #222d32"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Blue</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-black" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px; background: #fefefe"></span>
-                                    <span style="width: 80%; float: left; height: 13px; background: #fefefe"></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #222d32"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Black</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-purple" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-purple-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-purple'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #222d32"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Purple</p>
-                            </li>
-                            
-                            <!-- level 2 -->
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-green" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-green-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-green'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #222d32"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Green</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-red" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-red-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-red'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #222d32"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Red</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-yellow" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-yellow-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-yellow'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #222d32"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Yellow</p>
-                            </li>
-                            
-                            <!-- level 3 -->
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-blue-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px; background: #367fa9"></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-light-blue'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #f9fafc"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Blue(Light)</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-black-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px; background: #fefefe"></span>
-                                    <span style="width: 80%; float: left; height: 13px; background: #fefefe"></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #f9fafc"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Black(Light)</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-purple-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-purple-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-purple'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #f9fafc"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Purple(Light)</p>
-                            </li>
-                            
-                            <!-- level 4 -->
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-green-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-green-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-green'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #f9fafc"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Green(Light)</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-red-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-red-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-red'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #f9fafc"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Red(Light)</p>
-                            </li>
-                            <li style="float:left; width: 33.33333%; padding: 5px;">
-                                <a href="javascript:" data-skin="skin-yellow-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">
-                                    <span style="width: 20%; float: left; height: 13px;" class='bg-yellow-active'></span>
-                                    <span style="width: 80%; float: left; height: 13px;" class='bg-yellow'></span>
-                                    <span style="width: 20%; float: left; height: 30px; background: #f9fafc"></span>
-                                    <span style="width: 80%; float: left; height: 30px; background: #f4f5f7"></span>
-                                </a>
-                                <p class="text-center">Yellow(Light)</p>
-                            </li>
-                            
-                            <!-- style -->
-                            <style>
-                                .list-unstyled{margin:10px;}
-                                .full-opacity-hover{opacity:1;filter:alpha(opacity=1);border:1px solid #fff}
-                                .full-opacity-hover:hover{border:1px solid silver;}
-                            </style>
-                        </ul>
+                        <!-- 主题列表：深色导航 -->
+                        <div class="el-row xxl-gutter" >
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small" data-skin="skin-blue" style="--el-button-bg-color: #409eff; --el-button-border-color: #409eff; --el-button-text-color: #fff; width: 100%;" >Blue</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small" data-skin="skin-black" style="--el-button-bg-color: #909399; --el-button-border-color: #909399; --el-button-text-color: #fff; width: 100%;" >Black</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small" data-skin="skin-purple" style="--el-button-bg-color: #7c5cf0; --el-button-border-color: #7c5cf0; --el-button-text-color: #fff; width: 100%;" >Purple</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small" data-skin="skin-green" style="--el-button-bg-color: #67c23a; --el-button-border-color: #67c23a; --el-button-text-color: #fff; width: 100%;" >Green</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small" data-skin="skin-red" style="--el-button-bg-color: #f56c6c; --el-button-border-color: #f56c6c; --el-button-text-color: #fff; width: 100%;" >Red</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small" data-skin="skin-yellow" style="--el-button-bg-color: #e6a23c; --el-button-border-color: #e6a23c; --el-button-text-color: #fff; width: 100%;" >Yellow</button>
+                            </div>
+                        </div>
+                        <!-- 主题列表：浅色导航 -->
+                        <div class="el-row xxl-gutter" style="margin-top: 16px;" >
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small is-plain" data-skin="skin-blue-light" style="--el-button-text-color: #409eff; --el-button-border-color: #a0cfff; --el-button-hover-text-color: #409eff; --el-button-hover-border-color: #409eff; --el-button-hover-bg-color: #ecf5ff; width: 100%;" >Blue(Light)</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small is-plain" data-skin="skin-black-light" style="--el-button-text-color: #909399; --el-button-border-color: #c8c9cc; --el-button-hover-text-color: #909399; --el-button-hover-border-color: #909399; --el-button-hover-bg-color: #f4f4f5; width: 100%;" >Black(Light)</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small is-plain" data-skin="skin-purple-light" style="--el-button-text-color: #7c5cf0; --el-button-border-color: #bdadf7; --el-button-hover-text-color: #7c5cf0; --el-button-hover-border-color: #7c5cf0; --el-button-hover-bg-color: #f2effd; width: 100%;" >Purple(Light)</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small is-plain" data-skin="skin-green-light" style="--el-button-text-color: #67c23a; --el-button-border-color: #b3e19d; --el-button-hover-text-color: #67c23a; --el-button-hover-border-color: #67c23a; --el-button-hover-bg-color: #f0f9eb; width: 100%;" >Green(Light)</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small is-plain" data-skin="skin-red-light" style="--el-button-text-color: #f56c6c; --el-button-border-color: #fab6b6; --el-button-hover-text-color: #f56c6c; --el-button-hover-border-color: #f56c6c; --el-button-hover-bg-color: #fef0f0; width: 100%;" >Red(Light)</button>
+                            </div>
+                            <div class="el-col el-col-xs-12 el-col-sm-8" >
+                                <button type="button" class="el-button el-button--small is-plain" data-skin="skin-yellow-light" style="--el-button-text-color: #e6a23c; --el-button-border-color: #f3d19e; --el-button-hover-text-color: #e6a23c; --el-button-hover-border-color: #e6a23c; --el-button-hover-bg-color: #fdf6ec; width: 100%;" >Yellow(Light)</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     `);
-    $('.wrapper').append(skinModal);
+    $('body').append(skinModal);
 
     /**
      * skin opt
@@ -427,10 +320,40 @@ $(function(){
         }
     }
 
-    // ---------------------- menu, sidebar-toggle ----------------------
+    // ---------------------- menu ----------------------
 
-    // init menu speed
-    $('.sidebar-menu').attr('data-animation-speed', 1);
+    /**
+     * 目录展开/收起
+     */
+    $('.sidebar-menu').on('click', '.el-sub-menu__title', function () {
+        $(this).parent('.el-sub-menu').toggleClass('is-opened');
+    });
+
+    /**
+     * 激活菜单项所在目录自动展开（admin.tab.js 维护 li.active）
+     */
+    function openActiveParents() {
+        $('.sidebar-menu .el-menu-item.active').parents('.el-sub-menu').not('.is-opened').addClass('is-opened');
+    }
+    if ($('.sidebar-menu').length > 0) {
+        openActiveParents();
+        if (typeof MutationObserver === 'function') {
+            new MutationObserver(openActiveParents).observe(document.querySelector('.sidebar-menu'), {
+                attributes: true,
+                attributeFilter: ['class'],
+                subtree: true
+            });
+        }
+    }
+
+    // ---------------------- sidebar ----------------------
+
+    // Element Plus md 断点（992px）以下，侧栏以抽屉形式展示
+    var MOBILE_MAX_WIDTH = 991;
+
+    function isMobile() {
+        return window.innerWidth <= MOBILE_MAX_WIDTH;
+    }
 
     // init menu status
     let sidebar = loadStore('admin_sidebar_status');
@@ -441,11 +364,39 @@ $(function(){
     }
 
     // change menu status
-    $('.sidebar-toggle').click(function(){
+    $('.sidebar-toggle').on('click', function(){
+        if (isMobile()) {
+            // 抽屉：展开 + 遮罩
+            var opened = $('body').toggleClass('sidebar-open').hasClass('sidebar-open');
+            if (opened) {
+                if ($('.xxl-drawer-mask').length === 0) {
+                    $('body').append('<div class="xxl-drawer-mask"></div>');
+                }
+            } else {
+                $('.xxl-drawer-mask').remove();
+            }
+            return;
+        }
+
         if ( 'close' === loadStore('admin_sidebar_status') ) {
             store('admin_sidebar_status', 'open')
         } else {
             store('admin_sidebar_status', 'close')
+        }
+        $('body').toggleClass('sidebar-collapse');
+    });
+
+    // 抽屉遮罩：点击关闭
+    $(document).on('click', '.xxl-drawer-mask', function () {
+        $('body').removeClass('sidebar-open');
+        $(this).remove();
+    });
+
+    // 视口回到桌面端：复位抽屉
+    $(window).on('resize', function () {
+        if (!isMobile() && $('body').hasClass('sidebar-open')) {
+            $('body').removeClass('sidebar-open');
+            $('.xxl-drawer-mask').remove();
         }
     });
 

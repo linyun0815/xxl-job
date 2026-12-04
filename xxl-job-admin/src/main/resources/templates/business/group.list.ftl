@@ -7,61 +7,70 @@
 	<!-- 1-style start -->
 	<@netCommon.commonStyle />
 	<link rel="stylesheet" href="${request.contextPath}/static/plugins/bootstrap-table/bootstrap-table.min.css">
-	<link rel="stylesheet" href="${request.contextPath}/static/adminlte/plugins/iCheck/square/blue.css">
 	<!-- 1-style end -->
 
 </head>
-<body class="hold-transition" style="background-color: #ecf0f5;">
-<div class="wrapper">
-	<section class="content">
+<body>
+<div class="el-container xxl-page">
+	<main class="el-main">
 
 		<!-- 2-content start -->
 
 		<#-- 查询区域 -->
-		<div class="box" style="margin-bottom:9px;">
-			<div class="box-body">
-				<div class="row" id="data_filter" >
+		<div class="el-card is-always-shadow">
+			<div class="el-card__body">
+				<div class="el-row xxl-gutter" id="data_filter" >
 
-					<div class="col-xs-3">
-						<div class="input-group">
-							<span class="input-group-addon">AppName</span>
-							<input type="text" class="form-control" id="appname" placeholder="${I18n.system_please_input}AppName" >
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="appname">AppName</label>
+							<div class="el-form-item__content">
+								<div class="el-input">
+									<div class="el-input__wrapper">
+										<input type="text" class="el-input__inner" id="appname" placeholder="${I18n.system_please_input}AppName" >
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-3">
-						<div class="input-group">
-							<span class="input-group-addon">${I18n.jobgroup_field_title}</span>
-							<input type="text" class="form-control" id="name" placeholder="${I18n.jobgroup_field_title}" >
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="name">${I18n.jobgroup_field_title}</label>
+							<div class="el-form-item__content">
+								<div class="el-input">
+									<div class="el-input__wrapper">
+										<input type="text" class="el-input__inner" id="name" placeholder="${I18n.jobgroup_field_title}" >
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 
-					<div class="col-xs-1">
-						<button class="btn btn-block btn-primary searchBtn" >${I18n.system_search}</button>
-					</div>
-					<div class="col-xs-1">
-						<button class="btn btn-block btn-default resetBtn" >${I18n.system_reset}</button>
+					<div class="el-col el-col-xs-24 el-col-sm-24 el-col-md-12">
+						<div class="el-form-item">
+							<div class="el-form-item__content xxl-toolbar">
+								<button class="el-button el-button--primary searchBtn" type="button" >${I18n.system_search}</button>
+								<button class="el-button resetBtn" type="button" >${I18n.system_reset}</button>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 
 		<#-- 数据表格区域 -->
-		<div class="row">
-			<div class="col-xs-12">
-				<div class="box">
-					<div class="box-header pull-left" id="data_operation" >
-						<button class="btn btn-sm btn-info add" type="button"><i class="fa fa-plus" ></i>${I18n.system_opt_add}</button>
-						<button class="btn btn-sm btn-warning selectOnlyOne update" type="button"><i class="fa fa-edit"></i>${I18n.system_opt_edit}</button>
-						<button class="btn btn-sm btn-danger selectOnlyOne delete" type="button"><i class="fa fa-remove "></i>${I18n.system_opt_del}</button>
-					</div>
-					<div class="box-body" >
-						<table id="data_list" class="table table-bordered table-striped" width="100%" >
-							<thead></thead>
-							<tbody></tbody>
-							<tfoot></tfoot>
-						</table>
-					</div>
-				</div>
+		<div class="el-card is-always-shadow">
+			<div class="el-card__header xxl-toolbar" id="data_operation" >
+				<button class="el-button el-button--primary el-button--small add" type="button"><i class="fa fa-plus" ></i>${I18n.system_opt_add}</button>
+				<button class="el-button el-button--warning el-button--small selectOnlyOne update" type="button"><i class="fa fa-edit"></i>${I18n.system_opt_edit}</button>
+				<button class="el-button el-button--danger el-button--small selectOnlyOne delete" type="button"><i class="fa fa-remove "></i>${I18n.system_opt_del}</button>
+			</div>
+			<div class="el-card__body" >
+				<table id="data_list" class="table table-striped" width="100%" >
+					<thead></thead>
+					<tbody></tbody>
+					<tfoot></tfoot>
+				</table>
 			</div>
 		</div>
 
@@ -76,8 +85,8 @@
 						<div class="data" style="word-wrap: break-word;"></div>
 					</div>
 					<div class="modal-footer">
-						<div class="text-center" >
-							<button type="button" class="btn btn-info ok" data-dismiss="modal" >${I18n.system_ok}</button>
+						<div class="xxl-toolbar" style="justify-content: center;" >
+							<button type="button" class="el-button el-button--primary ok" data-dismiss="modal" >${I18n.system_ok}</button>
 						</div>
 					</div>
 				</div>
@@ -93,38 +102,37 @@
 					</div>
 					<div class="modal-body">
 						<form class="form-horizontal form" role="form" >
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">AppName<font color="red">*</font></label>
-								<div class="col-sm-9"><input type="text" class="form-control" name="appname" placeholder="${I18n.system_please_input}AppName" maxlength="64" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">AppName<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="appname" placeholder="${I18n.system_please_input}AppName" maxlength="64" ></div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobgroup_field_title}<font color="red">*</font></label>
-								<div class="col-sm-9"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobgroup_field_title}" maxlength="64" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_title}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobgroup_field_title}" maxlength="64" ></div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobgroup_field_addressType}<font color="red">*</font></label>
-								<div class="col-sm-9">
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_addressType}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
 									<input type="radio" name="addressType" value="0" checked />${I18n.jobgroup_field_addressType_0}
 									&nbsp;&nbsp;&nbsp;&nbsp;
 									<input type="radio" name="addressType" value="1" />${I18n.jobgroup_field_addressType_1}
 								</div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobgroup_field_registryList}<font color="red">*</font></label>
-								<div class="col-sm-9">
-									<textarea class="textarea" name="addressList" maxlength="20000" placeholder="${I18n.jobgroup_field_registryList_placeholder}" readonly="readonly" style="background-color:#eee; width: 100%; height: 100px; font-size: 14px; line-height: 15px; border: 1px solid #dddddd; padding: 5px;"></textarea>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_registryList}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
+									<textarea class="textarea form-control" name="addressList" maxlength="20000" placeholder="${I18n.jobgroup_field_registryList_placeholder}" readonly="readonly" rows="5"></textarea>
 								</div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">AccessToken<font color="red">*</font></label>
-								<div class="col-sm-9"><input type="text" class="form-control" name="accessToken" placeholder="${I18n.system_please_input}AccessToken" maxlength="50" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">AccessToken<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="accessToken" placeholder="${I18n.system_please_input}AccessToken" maxlength="50" ></div>
 							</div>
-							<hr>
-							<div class="form-group">
-								<div class="col-sm-offset-4 col-sm-4">
-									<button type="submit" class="btn btn-primary"  >${I18n.system_save}</button>
-									<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-								</div>
+
+							<div class="el-divider el-divider--horizontal"></div>
+							<div class="xxl-toolbar" style="justify-content: center;" >
+								<button type="submit" class="el-button el-button--primary"  >${I18n.system_save}</button>
+								<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
 							</div>
 						</form>
 					</div>
@@ -141,39 +149,38 @@
 					</div>
 					<div class="modal-body">
 						<form class="form-horizontal form" role="form" >
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">AppName<font color="red">*</font></label>
-								<div class="col-sm-9"><input type="text" class="form-control" name="appname" placeholder="${I18n.system_please_input}AppName" maxlength="64" readonly ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">AppName<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="appname" placeholder="${I18n.system_please_input}AppName" maxlength="64" readonly ></div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobgroup_field_title}<font color="red">*</font></label>
-								<div class="col-sm-9"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobgroup_field_title}" maxlength="64" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_title}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="name" placeholder="${I18n.system_please_input}${I18n.jobgroup_field_title}" maxlength="64" ></div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobgroup_field_addressType}<font color="red">*</font></label>
-								<div class="col-sm-9">
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_addressType}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
 									<input type="radio" name="addressType" value="0" />${I18n.jobgroup_field_addressType_0}
 									&nbsp;&nbsp;&nbsp;&nbsp;
 									<input type="radio" name="addressType" value="1" />${I18n.jobgroup_field_addressType_1}
 								</div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">${I18n.jobgroup_field_registryList}<font color="red">*</font></label>
-								<div class="col-sm-9">
-									<textarea class="textarea" name="addressList" maxlength="20000" placeholder="${I18n.jobgroup_field_registryList_placeholder}" readonly="readonly" style="background-color:#eee; width: 100%; height: 100px; font-size: 14px; line-height: 15px; border: 1px solid #dddddd; padding: 5px;"></textarea>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobgroup_field_registryList}<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
+									<textarea class="textarea form-control" name="addressList" maxlength="20000" placeholder="${I18n.jobgroup_field_registryList_placeholder}" readonly="readonly" rows="5"></textarea>
 								</div>
 							</div>
-							<div class="form-group">
-								<label for="lastname" class="col-sm-2 control-label">AccessToken<font color="red">*</font></label>
-								<div class="col-sm-9"><input type="text" class="form-control" name="accessToken" placeholder="${I18n.system_please_input}AccessToken" maxlength="50" ></div>
+							<div class="el-row xxl-gutter form-group">
+								<label for="lastname" class="el-col el-col-xs-24 el-col-sm-6 control-label">AccessToken<font color="red">*</font></label>
+								<div class="el-col el-col-xs-24 el-col-sm-18"><input type="text" class="form-control" name="accessToken" placeholder="${I18n.system_please_input}AccessToken" maxlength="50" ></div>
 							</div>
-							<hr>
-							<div class="form-group">
-								<div class="col-sm-offset-4 col-sm-4">
-									<button type="submit" class="btn btn-primary"  >${I18n.system_save}</button>
-									<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-									<input type="hidden" name="id" >
-								</div>
+
+							<div class="el-divider el-divider--horizontal"></div>
+							<div class="xxl-toolbar" style="justify-content: center;" >
+								<button type="submit" class="el-button el-button--primary"  >${I18n.system_save}</button>
+								<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
+								<input type="hidden" name="id" >
 							</div>
 						</form>
 					</div>
@@ -183,16 +190,15 @@
 
 		<!-- 2-content end -->
 
-	</section>
+	</main>
 </div>
 
 <!-- 3-script start -->
 <@netCommon.commonScript />
 <script src="${request.contextPath}/static/plugins/bootstrap-table/bootstrap-table.min.js"></script>
 <script src="${request.contextPath}/static/plugins/bootstrap-table/locale/<#if I18n.admin_i18n?? && I18n.admin_i18n == 'en'>bootstrap-table-en-US.min.js<#else>bootstrap-table-zh-CN.min.js</#if>"></script>
-<script src="${request.contextPath}/static/adminlte/plugins/iCheck/icheck.min.js"></script>
 <#-- admin table -->
-<script src="${request.contextPath}/static/framework/admin.table.js"></script>
+<script src="${request.contextPath}/static/framework/admin.table.js?v=${I18n.admin_static_version}"></script>
 <script>
 	$(function() {
 
@@ -268,11 +274,11 @@
 			var id = $(this).attr("_id");
 			var row = tableData['key'+id];
 
-			var html = '<table class="table table-bordered"><tbody>';
+			var html = '<table class="table"><tbody>';
 			if (row.registryList) {
 				for (var index in row.registryList) {
-					html += '<tr><th class="col-md-3" >' + (parseInt(index)+1) + '</th>';
-					html += '<th class="col-md-9" ><span class="badge bg-green" >' + row.registryList[index] + '</span></th><tr>';
+					html += '<tr><th style="width: 64px;" >' + (parseInt(index)+1) + '</th>';
+					html += '<td><span class="el-tag el-tag--success" >' + row.registryList[index] + '</span></td></tr>';
 				}
 			}
 			html += '</tbody></table>';
@@ -348,11 +354,11 @@
 			var addressType = $(this).val();
 			var $addressList = $(this).parents("form").find("textarea[name=addressList]");
 			if (addressType == 0) {
-				$addressList.css("background-color", "#eee");	// 自动注册
+				$addressList.css("background-color", "var(--el-fill-color-light)");	// 自动注册
 				$addressList.attr("readonly","readonly");
 				$addressList.val("");
 			} else {
-				$addressList.css("background-color", "white");
+				$addressList.css("background-color", "var(--el-fill-color-blank)");
 				$addressList.removeAttr("readonly");
 			}
 		});

@@ -1,0 +1,528 @@
+/* ==========================================================================
+   XXL-JOB admin — 应用外壳
+
+   布局体系：Element Plus Container（el-container / el-header / el-aside /
+   el-main / el-footer）+ el-row / el-col 栅格；设计令牌全部取自
+   element-plus/index.css 的 --el-* 变量。本文件只补充 Element Plus 未覆盖的
+   外壳装配：视口高度、菜单锚点、标签页栏、侧栏收展、响应式抽屉、皮肤变量。
+
+   目录
+     1. 视口与外壳容器
+     2. Header
+     3. Aside 与菜单
+     4. Main：标签页栏 + 内容区
+     5. Footer
+     6. 侧栏收展
+     7. 响应式（Element Plus 断点：sm 768 / md 992 / lg 1200）
+     8. 皮肤（覆盖 --el-color-primary 及其衍生色）
+     9. 加载进度条
+   ========================================================================== */
+
+/* 1. 视口与外壳容器 ------------------------------------------------------- */
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--el-bg-color-page);
+    color: var(--el-text-color-primary);
+    font-family: var(--el-font-family);
+    font-size: var(--el-font-size-base);
+    line-height: var(--el-font-line-height-primary);
+}
+
+.xxl-app {
+    --el-header-height: 56px;
+    --el-aside-width: 220px;
+    --el-footer-height: 40px;
+    height: 100%;
+}
+
+/* 中间容器（Aside + Main）需要可收缩，否则 Main 内部无法滚动 */
+.xxl-app > .el-container {
+    min-height: 0;
+}
+
+/* 2. Header --------------------------------------------------------------- */
+
+.xxl-header {
+    --el-header-padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--el-bg-color);
+    border-bottom: 1px solid var(--el-border-color-light);
+}
+
+.xxl-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--el-text-color-primary);
+    font-size: var(--el-font-size-medium);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.xxl-header__brand:hover,
+.xxl-header__brand:focus {
+    color: var(--el-color-primary);
+    text-decoration: none;
+}
+
+.xxl-header__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.xxl-header__title {
+    overflow: hidden;
+    color: var(--el-text-color-regular);
+    font-size: var(--el-font-size-base);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 3. Aside 与菜单 --------------------------------------------------------- */
+
+.xxl-aside {
+    padding: 0;
+    background-color: var(--xxl-nav-bg);
+    border-right: 1px solid var(--xxl-nav-border);
+    overflow: hidden auto;
+    transition: width var(--el-transition-duration);
+}
+
+.xxl-nav {
+    --el-menu-bg-color: transparent;
+    --el-menu-border-color: transparent;
+    --el-menu-text-color: var(--xxl-nav-text);
+    --el-menu-active-color: var(--el-color-primary);
+    --el-menu-hover-bg-color: var(--xxl-nav-hover);
+    --el-menu-hover-text-color: var(--xxl-nav-text-active);
+    --el-menu-item-height: 44px;
+    --el-menu-base-level-padding: 16px;
+    --el-menu-icon-width: 16px;
+    --el-menu-item-font-size: var(--el-font-size-base);
+    padding: 8px 0;
+}
+
+.xxl-nav .el-menu {
+    border-right: 0;
+}
+
+.xxl-nav .el-menu-item-group__title {
+    color: var(--xxl-nav-text-secondary);
+}
+
+/* 菜单项内容为 <a class="J_menuItem">，需撑满 el-menu-item / el-sub-menu__title */
+.xxl-nav .el-menu-item > .J_menuItem,
+.xxl-nav .el-sub-menu__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.xxl-nav .el-menu-item > .J_menuItem:hover,
+.xxl-nav .el-menu-item > .J_menuItem:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+.xxl-nav .el-menu-item > .J_menuItem > .fa,
+.xxl-nav .el-sub-menu__title > .fa:first-child {
+    width: 16px;
+    text-align: center;
+}
+
+.xxl-nav .el-menu-item.active {
+    color: var(--el-menu-active-color);
+    background-color: var(--el-menu-hover-bg-color);
+}
+
+.xxl-nav .el-sub-menu.active > .el-sub-menu__title {
+    color: var(--el-menu-active-color);
+}
+
+/* el-sub-menu 的展开态由脚本维护（Element Plus 中由 v-show 控制） */
+.xxl-nav .el-sub-menu {
+    position: relative;
+}
+
+.xxl-nav .el-sub-menu > .el-menu--inline {
+    display: none;
+}
+
+.xxl-nav .el-sub-menu.is-opened > .el-menu--inline {
+    display: block;
+}
+
+.xxl-nav .el-sub-menu__icon-arrow {
+    margin-left: auto;
+    font-size: var(--el-font-size-extra-small);
+    transition: transform var(--el-transition-duration);
+}
+
+.xxl-nav .el-sub-menu.is-opened > .el-sub-menu__title .el-sub-menu__icon-arrow {
+    transform: rotate(-90deg);
+}
+
+/* 4. Main：标签页栏 + 内容区 ---------------------------------------------- */
+
+.xxl-main {
+    --el-main-padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* 标签页栏：结构与 admin.tab.js 的滚动计算保持一致（roll-nav 绝对定位 +
+   page-tabs 超宽容器），仅视觉切换为 Element Plus Tabs 风格 */
+.content-tabs {
+    position: relative;
+    flex: none;
+    height: 40px;
+    background-color: var(--el-bg-color);
+    border-bottom: 1px solid var(--el-border-color-light);
+}
+
+.content-tabs .roll-nav {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background-color: var(--el-bg-color);
+    color: var(--el-text-color-secondary);
+    cursor: pointer;
+    transition: color var(--el-transition-duration), background-color var(--el-transition-duration);
+}
+
+.content-tabs .roll-nav:hover {
+    background-color: var(--el-fill-color-light);
+    color: var(--el-color-primary);
+}
+
+.content-tabs .roll-left {
+    left: 0;
+}
+
+.content-tabs .roll-right {
+    right: 0;
+}
+
+.content-tabs .roll-right.J_tabRight {
+    right: 216px;
+}
+
+.content-tabs .roll-right.btn-group {
+    right: 120px;
+    width: 96px;
+}
+
+.content-tabs .roll-right.btn-group > button {
+    width: 96px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background-color: var(--el-bg-color);
+    color: var(--el-text-color-secondary);
+    font-size: var(--el-font-size-base);
+    white-space: nowrap;
+}
+
+.content-tabs .roll-right.tabReload,
+.content-tabs .roll-right.fullscreen {
+    right: 60px;
+    width: 60px;
+}
+
+.content-tabs .roll-right.fullscreen {
+    right: 0;
+}
+
+nav.page-tabs {
+    width: 100000px;
+    height: 40px;
+    margin-left: 40px;
+    overflow: hidden;
+}
+
+nav.page-tabs .page-tabs-content {
+    float: left;
+}
+
+.page-tabs a {
+    display: block;
+    float: left;
+    height: 40px;
+    padding: 0 16px;
+    border-bottom: 2px solid transparent;
+    color: var(--el-text-color-regular);
+    font-size: var(--el-font-size-base);
+    line-height: 38px;
+    transition: color var(--el-transition-duration), border-color var(--el-transition-duration), background-color var(--el-transition-duration);
+}
+
+.page-tabs a i {
+    margin-left: 6px;
+    color: var(--el-text-color-placeholder);
+    transition: color var(--el-transition-duration);
+}
+
+.page-tabs a:hover {
+    background-color: var(--el-fill-color-light);
+    color: var(--el-color-primary);
+}
+
+.page-tabs a.active {
+    border-bottom-color: var(--el-color-primary);
+    color: var(--el-color-primary);
+    font-weight: var(--el-font-weight-primary);
+}
+
+.page-tabs a i:hover {
+    color: var(--el-color-danger);
+}
+
+/* 内容区：承载标签页 iframe */
+.J_mainContent {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--el-bg-color-page);
+}
+
+.J_mainContent .J_iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 5. Footer --------------------------------------------------------------- */
+
+.xxl-footer {
+    --el-footer-padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: var(--el-bg-color);
+    border-top: 1px solid var(--el-border-color-light);
+    color: var(--el-text-color-secondary);
+    font-size: var(--el-font-size-extra-small);
+}
+
+/* 6. 侧栏收展 ------------------------------------------------------------- */
+
+body.sidebar-collapse .xxl-aside {
+    --el-aside-width: 64px;
+    overflow: visible;
+}
+
+body.sidebar-collapse .xxl-nav .el-menu-item-group__title,
+body.sidebar-collapse .xxl-nav .el-menu-item > .J_menuItem > span,
+body.sidebar-collapse .xxl-nav .el-sub-menu__title > span,
+body.sidebar-collapse .xxl-nav .el-sub-menu__icon-arrow {
+    display: none;
+}
+
+body.sidebar-collapse .xxl-nav .el-menu-item > .J_menuItem,
+body.sidebar-collapse .xxl-nav .el-sub-menu__title {
+    justify-content: center;
+    padding: 0;
+}
+
+/* 收展态下子菜单以浮层形式展示 */
+body.sidebar-collapse .xxl-nav .el-sub-menu > .el-menu--inline {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    z-index: var(--el-index-popper);
+    display: none;
+    width: 180px;
+    padding: 4px 0;
+    border: 1px solid var(--xxl-nav-border);
+    border-radius: var(--el-border-radius-base);
+    background-color: var(--xxl-nav-bg);
+    box-shadow: var(--el-box-shadow-light);
+}
+
+body.sidebar-collapse .xxl-nav .el-sub-menu:hover > .el-menu--inline {
+    display: block;
+}
+
+/* 7. 响应式 --------------------------------------------------------------- */
+
+@media only screen and (max-width: 991px) {
+
+    /* 平板及以下：侧栏改为抽屉，默认收起 */
+    .xxl-aside,
+    body.sidebar-collapse .xxl-aside {
+        --el-aside-width: 220px;
+        position: fixed;
+        top: var(--el-header-height);
+        bottom: 0;
+        left: 0;
+        z-index: var(--el-index-popper);
+        overflow: hidden auto;
+        box-shadow: var(--el-box-shadow);
+        transform: translateX(-100%);
+        transition: transform var(--el-transition-duration);
+    }
+
+    body.sidebar-open .xxl-aside {
+        transform: none;
+    }
+
+    /* 抽屉内始终展示完整菜单，忽略收展态 */
+    body.sidebar-collapse .xxl-nav .el-menu-item-group__title,
+    body.sidebar-collapse .xxl-nav .el-menu-item > .J_menuItem > span,
+    body.sidebar-collapse .xxl-nav .el-sub-menu__title > span,
+    body.sidebar-collapse .xxl-nav .el-sub-menu__icon-arrow {
+        display: inline;
+    }
+
+    body.sidebar-collapse .xxl-nav .el-menu-item > .J_menuItem,
+    body.sidebar-collapse .xxl-nav .el-sub-menu__title {
+        justify-content: flex-start;
+        padding: 0 var(--el-menu-base-level-padding);
+    }
+
+    body.sidebar-collapse .xxl-nav .el-sub-menu > .el-menu--inline {
+        position: static;
+        width: auto;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
+        box-shadow: none;
+    }
+}
+
+.xxl-drawer-mask {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--el-index-popper) - 1);
+    background-color: rgba(0, 0, 0, .3);
+}
+
+@media only screen and (max-width: 767px) {
+
+    .content-tabs .roll-right.btn-group,
+    .content-tabs .roll-right.tabReload {
+        display: none;
+    }
+
+    .content-tabs .roll-right.J_tabRight {
+        right: 60px;
+    }
+}
+
+/* 8. 皮肤 ----------------------------------------------------------------- */
+/* 导航面：默认深色，*-light 为浅色；主题色复用 Element Plus 语义色及其衍生色 */
+
+body[class*="skin-"] {
+    --xxl-nav-bg: #1d2129;
+    --xxl-nav-border: rgba(255, 255, 255, .08);
+    --xxl-nav-text: #c9cdd4;
+    --xxl-nav-text-active: #ffffff;
+    --xxl-nav-text-secondary: #8a9099;
+    --xxl-nav-hover: rgba(255, 255, 255, .08);
+}
+
+body[class*="skin-"][class*="-light"] {
+    --xxl-nav-bg: var(--el-bg-color);
+    --xxl-nav-border: var(--el-border-color-light);
+    --xxl-nav-text: var(--el-text-color-regular);
+    --xxl-nav-text-active: var(--el-text-color-primary);
+    --xxl-nav-text-secondary: var(--el-text-color-secondary);
+    --xxl-nav-hover: var(--el-fill-color-light);
+}
+
+/* skin-blue 使用 Element Plus 默认主色，无需覆盖 */
+
+body.skin-black {
+    --el-color-primary: var(--el-color-info);
+    --el-color-primary-rgb: var(--el-color-info-rgb);
+    --el-color-primary-light-3: var(--el-color-info-light-3);
+    --el-color-primary-light-5: var(--el-color-info-light-5);
+    --el-color-primary-light-7: var(--el-color-info-light-7);
+    --el-color-primary-light-8: var(--el-color-info-light-8);
+    --el-color-primary-light-9: var(--el-color-info-light-9);
+    --el-color-primary-dark-2: var(--el-color-info-dark-2);
+}
+
+body.skin-purple {
+    --el-color-primary: #7c5cf0;
+    --el-color-primary-rgb: 124, 92, 240;
+    --el-color-primary-light-3: #a38df5;
+    --el-color-primary-light-5: #bdadf7;
+    --el-color-primary-light-7: #d8cefa;
+    --el-color-primary-light-8: #e5defc;
+    --el-color-primary-light-9: #f2effd;
+    --el-color-primary-dark-2: #634ac0;
+}
+
+body.skin-green {
+    --el-color-primary: var(--el-color-success);
+    --el-color-primary-rgb: var(--el-color-success-rgb);
+    --el-color-primary-light-3: var(--el-color-success-light-3);
+    --el-color-primary-light-5: var(--el-color-success-light-5);
+    --el-color-primary-light-7: var(--el-color-success-light-7);
+    --el-color-primary-light-8: var(--el-color-success-light-8);
+    --el-color-primary-light-9: var(--el-color-success-light-9);
+    --el-color-primary-dark-2: var(--el-color-success-dark-2);
+}
+
+body.skin-red {
+    --el-color-primary: var(--el-color-danger);
+    --el-color-primary-rgb: var(--el-color-danger-rgb);
+    --el-color-primary-light-3: var(--el-color-danger-light-3);
+    --el-color-primary-light-5: var(--el-color-danger-light-5);
+    --el-color-primary-light-7: var(--el-color-danger-light-7);
+    --el-color-primary-light-8: var(--el-color-danger-light-8);
+    --el-color-primary-light-9: var(--el-color-danger-light-9);
+    --el-color-primary-dark-2: var(--el-color-danger-dark-2);
+}
+
+body.skin-yellow {
+    --el-color-primary: var(--el-color-warning);
+    --el-color-primary-rgb: var(--el-color-warning-rgb);
+    --el-color-primary-light-3: var(--el-color-warning-light-3);
+    --el-color-primary-light-5: var(--el-color-warning-light-5);
+    --el-color-primary-light-7: var(--el-color-warning-light-7);
+    --el-color-primary-light-8: var(--el-color-warning-light-8);
+    --el-color-primary-light-9: var(--el-color-warning-light-9);
+    --el-color-primary-dark-2: var(--el-color-warning-dark-2);
+}
+
+/* 9. 加载进度条 ----------------------------------------------------------- */
+
+#nprogress .bar {
+    background: var(--el-color-primary);
+}
+
+#nprogress .peg {
+    box-shadow: 0 0 10px var(--el-color-primary), 0 0 5px var(--el-color-primary);
+}
+
+#nprogress .spinner-icon {
+    border-top-color: var(--el-color-primary);
+    border-left-color: var(--el-color-primary);
+}

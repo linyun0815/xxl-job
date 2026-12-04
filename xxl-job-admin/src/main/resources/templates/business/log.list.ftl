@@ -5,7 +5,7 @@
 	<#import "../framework/common/common.macro.ftl" as netCommon>
 
 	<!-- 1-style start -->
-	<#-- select2：should before adminlte -->
+	<#-- select2：should before common style -->
 	<link rel="stylesheet" href="${request.contextPath}/static/adminlte/bower_components/select2/select2.min.css">
 	<@netCommon.commonStyle />
 	<link rel="stylesheet" href="${request.contextPath}/static/plugins/bootstrap-table/bootstrap-table.min.css">
@@ -14,88 +14,96 @@
 	<!-- 1-style end -->
 
 </head>
-<body class="hold-transition" style="background-color: #ecf0f5;">
-<div class="wrapper">
-	<section class="content">
+<body>
+<div class="el-container xxl-page">
+	<main class="el-main">
 
 		<!-- 2-content start -->
 
 		<#-- 查询区域 -->
-		<div class="box" style="margin-bottom:9px;">
-			<div class="box-body">
-				<div class="row" id="data_filter" >
+		<div class="el-card is-always-shadow">
+			<div class="el-card__body">
+				<div class="el-row xxl-gutter" id="data_filter" >
 
-					<div class="col-xs-2">
-						<div class="input-group">
-							<span class="input-group-addon">${I18n.jobinfo_field_jobgroup}</span>
-							<select class="form-control" id="jobGroup"  >
-								<#list JobGroupList as group>
-									<option value="${group.id}" <#if jobGroup==group.id>selected</#if> >${group.name}</option>
-								</#list>
-							</select>
-						</div>
-					</div>
-					<div class="col-xs-3">
-						<div class="input-group">
-							<span class="input-group-addon">${I18n.jobinfo_job}</span>
-							<select class="form-control" id="jobId" >
-								<option value="0" >${I18n.system_all}</option>
-								<#if jobInfoList?size gt 0>
-									<#list jobInfoList as jobItem>
-										<option value="${jobItem.id}" >${jobItem.name}</option>
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="jobGroup">${I18n.jobinfo_field_jobgroup}</label>
+							<div class="el-form-item__content">
+								<select class="form-control" id="jobGroup"  >
+									<#list JobGroupList as group>
+										<option value="${group.id}" <#if jobGroup==group.id>selected</#if> >${group.name}</option>
 									</#list>
-								</#if>
-							</select>
+								</select>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-1">
-						<div class="input-group">
-							<#--<span class="input-group-addon">${I18n.joblog_status}</span>-->
-							<select class="form-control" id="logStatus" >
-								<option value="-1" >${I18n.joblog_status_all}</option>
-								<option value="1" >${I18n.joblog_status_suc}</option>
-								<option value="2" >${I18n.joblog_status_fail}</option>
-								<option value="3" >${I18n.joblog_status_running}</option>
-							</select>
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="jobId">${I18n.jobinfo_job}</label>
+							<div class="el-form-item__content">
+								<select class="form-control" id="jobId" >
+									<option value="0" >${I18n.system_all}</option>
+									<#if jobInfoList?size gt 0>
+										<#list jobInfoList as jobItem>
+											<option value="${jobItem.id}" >${jobItem.name}</option>
+										</#list>
+									</#if>
+								</select>
+							</div>
 						</div>
 					</div>
-					<div class="col-xs-4">
-						<div class="input-group">
-                		<span class="input-group-addon">
-	                  		${I18n.joblog_field_triggerTime}
-	                	</span>
-							<input type="text" class="form-control" id="filterTime" readonly >
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="logStatus">${I18n.joblog_status}</label>
+							<div class="el-form-item__content">
+								<select class="form-control" id="logStatus" >
+									<option value="-1" >${I18n.joblog_status_all}</option>
+									<option value="1" >${I18n.joblog_status_suc}</option>
+									<option value="2" >${I18n.joblog_status_fail}</option>
+									<option value="3" >${I18n.joblog_status_running}</option>
+								</select>
+							</div>
+						</div>
+					</div>
+					<div class="el-col el-col-xs-24 el-col-sm-12 el-col-md-6">
+						<div class="el-form-item">
+							<label class="el-form-item__label" for="filterTime">${I18n.joblog_field_triggerTime}</label>
+							<div class="el-form-item__content">
+								<div class="el-input">
+									<div class="el-input__wrapper">
+										<span class="el-input__prefix"><span class="el-input__prefix-inner"><i class="fa fa-calendar"></i></span></span>
+										<input type="text" class="el-input__inner" id="filterTime" readonly >
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 
-					<div class="col-xs-1">
-						<button class="btn btn-block btn-primary searchBtn" >${I18n.system_search}</button>
-					</div>
-					<div class="col-xs-1">
-						<button class="btn btn-block btn-default resetBtn" >${I18n.system_reset}</button>
+					<div class="el-col el-col-xs-24">
+						<div class="el-form-item">
+							<div class="el-form-item__content xxl-toolbar">
+								<button class="el-button el-button--primary searchBtn" type="button" >${I18n.system_search}</button>
+								<button class="el-button resetBtn" type="button" >${I18n.system_reset}</button>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
 
 		<#-- 数据表格区域 -->
-		<div class="row">
-			<div class="col-xs-12">
-				<div class="box">
-					<div class="box-header pull-left" id="data_operation" >
-						<button class="btn btn-sm btn-warning selectOnlyOne logKill" type="button">${I18n.joblog_kill_log}</button>
-						<button class="btn btn-sm btn-danger selectAny clearLog" type="button">${I18n.joblog_clean_log}</button>
-						｜
-						<button class="btn btn-sm btn-primary selectOnlyOne logDetail" type="button"><#--<i class="fa fa-edit"></i>-->${I18n.joblog_rolling_log}</button>
-					</div>
-					<div class="box-body" >
-						<table id="data_list" class="table table-bordered table-striped" width="100%" >
-							<thead></thead>
-							<tbody></tbody>
-							<tfoot></tfoot>
-						</table>
-					</div>
-				</div>
+		<div class="el-card is-always-shadow">
+			<div class="el-card__header xxl-toolbar" id="data_operation" >
+				<button class="el-button el-button--warning el-button--small selectOnlyOne logKill" type="button">${I18n.joblog_kill_log}</button>
+				<button class="el-button el-button--danger el-button--small selectAny clearLog" type="button">${I18n.joblog_clean_log}</button>
+				<button class="el-button el-button--primary el-button--small selectOnlyOne logDetail" type="button"><#--<i class="fa fa-edit"></i>-->${I18n.joblog_rolling_log}</button>
+			</div>
+			<div class="el-card__body" >
+				<table id="data_list" class="table table-striped" width="100%" >
+					<thead></thead>
+					<tbody></tbody>
+					<tfoot></tfoot>
+				</table>
 			</div>
 		</div>
 
@@ -108,25 +116,25 @@
 					</div>
 					<div class="modal-body">
 						<form class="form-horizontal form" role="form" >
-							<div class="form-group">
-								<label class="col-sm-2 control-label">${I18n.jobinfo_field_jobgroup}：</label>
-								<div class="col-sm-9">
+							<div class="el-row xxl-gutter form-group">
+								<label class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobinfo_field_jobgroup}：</label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
 									<input type="text" class="form-control jobGroupText" readonly >
 									<input type="hidden" name="jobGroup" >
 								</div>
 							</div>
 
-							<div class="form-group">
-								<label class="col-sm-2 control-label">${I18n.jobinfo_job}：</label>
-								<div class="col-sm-9">
+							<div class="el-row xxl-gutter form-group">
+								<label class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.jobinfo_job}：</label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
 									<input type="text" class="form-control jobIdText" readonly >
 									<input type="hidden" name="jobId" >
 								</div>
 							</div>
 
-							<div class="form-group">
-								<label class="col-sm-2 control-label">${I18n.joblog_clean_type}：</label>
-								<div class="col-sm-9">
+							<div class="el-row xxl-gutter form-group">
+								<label class="el-col el-col-xs-24 el-col-sm-6 control-label">${I18n.joblog_clean_type}：</label>
+								<div class="el-col el-col-xs-24 el-col-sm-18">
 									<select class="form-control" name="type" >
 										<option value="1" >${I18n.joblog_clean_type_1}</option>
 										<option value="2" >${I18n.joblog_clean_type_2}</option>
@@ -141,12 +149,10 @@
 								</div>
 							</div>
 
-							<hr>
-							<div class="form-group">
-								<div class="col-sm-offset-4 col-sm-4">
-									<button type="button" class="btn btn-primary ok" >${I18n.system_ok}</button>
-									<button type="button" class="btn btn-default" data-dismiss="modal">${I18n.system_cancel}</button>
-								</div>
+							<div class="el-divider el-divider--horizontal"></div>
+							<div class="xxl-toolbar" style="justify-content: center;" >
+								<button type="button" class="el-button el-button--primary ok" >${I18n.system_ok}</button>
+								<button type="button" class="el-button" data-dismiss="modal">${I18n.system_cancel}</button>
 							</div>
 						</form>
 					</div>
@@ -156,7 +162,7 @@
 
 		<!-- 2-content end -->
 
-	</section>
+	</main>
 </div>
 
 <!-- 3-script start -->
@@ -169,7 +175,7 @@
 <#-- select2 -->
 <script src="${request.contextPath}/static/adminlte/bower_components/select2/select2.min.js"></script>
 <#-- admin table -->
-<script src="${request.contextPath}/static/framework/admin.table.js"></script>
+<script src="${request.contextPath}/static/framework/admin.table.js?v=${I18n.admin_static_version}"></script>
 <script>
 	$(function() {
 
@@ -310,9 +316,9 @@
 					formatter: function(value, row, index) {
 						var html = value;
 						if (value == 200) {			// 200, success
-							html = '<span style="color: green">'+ I18n.system_success +'</span>';
+							html = '<span class="el-tag el-tag--success">'+ I18n.system_success +'</span>';
 						} else if (value > 0) {		// >0 or 500, fail
-							html = '<span style="color: red">'+ I18n.system_fail +'</span>';
+							html = '<span class="el-tag el-tag--danger">'+ I18n.system_fail +'</span>';
 						} else if (value == 0) {		// 0, original pass
 							html = '';
 						}
@@ -342,11 +348,11 @@
 					formatter: function(value, row, index) {
 						var html = value;
 						if (value == 200) {			// 200, success
-							html = '<span style="color: green">'+ I18n.joblog_handleCode_200 +'</span>';
+							html = '<span class="el-tag el-tag--success">'+ I18n.joblog_handleCode_200 +'</span>';
 						} else if (value == 502) {	// 502, timeout
-							html = '<span style="color: red">'+ I18n.joblog_handleCode_502 +'</span>';
+							html = '<span class="el-tag el-tag--danger">'+ I18n.joblog_handleCode_502 +'</span>';
 						} else if (value > 0) {		// >0 or 500, fail
-							html = '<span style="color: red">'+ I18n.joblog_handleCode_500 +'</span>';
+							html = '<span class="el-tag el-tag--danger">'+ I18n.joblog_handleCode_500 +'</span>';
 						} else if (value == 0) {		// 0, original pass
 							html = '';
 						}
@@ -502,12 +508,12 @@
 						'	<div class="modal-dialog modal-lg-">' +
 						'		<div class="modal-content-tec">' +
 						'			<div class="modal-body">' +
-						'				<div class="alert" style="color:#fff;word-wrap: break-word;">' +
+						'				<div class="alert alert-info log-tips">' +
 						'				</div>' +
 						'			</div>' +
 						'				<div class="modal-footer">' +
-						'				<div class="text-center" >' +
-						'					<button type="button" class="btn btn-info ok" data-dismiss="modal" >'+ I18n.system_ok +'</button>' +
+						'				<div class="xxl-toolbar" style="justify-content: center;" >' +
+						'					<button type="button" class="el-button el-button--primary ok" data-dismiss="modal" >'+ I18n.system_ok +'</button>' +
 						'				</div>' +
 						'			</div>' +
 						'		</div>' +

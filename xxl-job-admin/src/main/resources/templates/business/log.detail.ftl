@@ -6,78 +6,55 @@
 
 	<!-- 1-style start -->
 	<@netCommon.commonStyle />
+	<link rel="stylesheet" href="${request.contextPath}/static/framework/admin.shell.css?v=${I18n.admin_static_version}">
 	<!-- 1-style end -->
 
 </head>
-<body class="hold-transition skin-blue layout-top-nav" >
-<div class="wrapper" >
+<body class="skin-blue">
+<div class="el-container is-vertical">
 
 	<!-- 2-header start -->
-	<header class="main-header">
-		<nav class="navbar navbar-static-top">
-			<div class="container">
-				<#-- icon -->
-				<div class="navbar-header">
-					<a class="navbar-brand" href="javascript:void(0);" ><b>${I18n.joblog_rolling_log}</b> Console</a>
-					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
-						<i class="fa fa-bars"></i>
-					</button>
-				</div>
+	<header class="el-header xxl-header">
 
-				<#-- left nav -->
-				<div class="collapse navbar-collapse pull-left" id="navbar-collapse">
-					<ul class="nav navbar-nav">
-						<li class="active" >
-							<a href="javascript:;">${I18n.jobinfo_job}：${jobInfo.name}</a>
-						</li>
-					</ul>
-				</div>
+		<#-- icon -->
+		<span class="xxl-header__brand">
+			<span class="el-avatar" style="--el-avatar-size: 28px; --el-avatar-bg-color: var(--el-color-primary); --el-avatar-text-size: 12px;">LOG</span>
+			<span>${I18n.joblog_rolling_log} Console</span>
+		</span>
 
-				<#-- right nav -->
-				<div class="navbar-custom-menu">
-					<ul class="nav navbar-nav">
-						<li>
-							<a href="javascript:window.location.reload();" >
-								<i class="fa fa-fw fa-refresh" ></i>
-								${I18n.joblog_rolling_log_refresh}
-							</a>
-						</li>
-						<li>
-							<a href="javascript:window.close();" >
-								<i class="fa fa-fw fa-close" ></i>
-								${I18n.system_close}
-							</a>
-						</li>
-					</ul>
-				</div>
+		<#-- job info -->
+		<span class="xxl-header__title">
+			${I18n.jobinfo_job}：${jobInfo.name}
+		</span>
 
-			</div>
-		</nav>
+		<#-- right nav -->
+		<div class="xxl-header__right">
+			<button type="button" class="el-button el-button--small" onclick="window.location.reload();" >
+				<i class="fa fa-fw fa-refresh" ></i>
+				${I18n.joblog_rolling_log_refresh}
+			</button>
+			<button type="button" class="el-button el-button--small" onclick="window.close();" >
+				<i class="fa fa-fw fa-close" ></i>
+				${I18n.system_close}
+			</button>
+		</div>
+
 	</header>
 	<!-- 2-header end -->
 
 	<!-- 3-content start -->
-	<div class="content-wrapper">
-		<section class="content">
-			<!-- rolling log -->
-			<pre style="font-size:12px;position:relative;" >
-				<div id="logConsole"></div>
-				<li class="fa fa-refresh fa-spin" style="font-size: 20px;float: left;" id="logConsoleRunning" ></li>
-			</pre>
-		</section>
-	</div>
+	<main class="el-main">
+		<!-- rolling log -->
+		<pre class="xxl-console" style="position:relative;" >
+			<div id="logConsole"></div>
+			<li class="fa fa-refresh fa-spin" style="font-size: 20px;float: left;" id="logConsoleRunning" ></li>
+		</pre>
+	</main>
 	<!-- 3-content end -->
 
 	<!-- 4-footer start -->
-	<footer class="main-footer">
-		Powered by <b>XXL-JOB</b> ${I18n.admin_version}
-		<div class="pull-right hidden-xs">
-			<strong>Copyright &copy; 2015-${.now?string('yyyy')} &nbsp;
-				<a href="https://www.xuxueli.com/" target="_blank" >xuxueli</a>
-				&nbsp;
-				<a href="https://github.com/xuxueli/xxl-job" target="_blank" >github</a>
-			</strong><!-- All rights reserved. -->
-		</div>
+	<footer class="el-footer xxl-footer">
+		<span>Powered by <b>XXL-JOB</b> ${I18n.admin_version}</span>
 	</footer>
 	<!-- 4-footer end -->
 
@@ -85,7 +62,7 @@
 
 <!-- 5-script start -->
 <@netCommon.commonScript />
-<script src="${request.contextPath}/static/framework/admin.setting.js?v=${I18n.admin_version}"></script>
+<script src="${request.contextPath}/static/framework/admin.setting.js?v=${I18n.admin_static_version}"></script>
 <script>
 	$(function() {
 
