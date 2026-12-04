@@ -3,17 +3,19 @@
 # 部署前需在 MySQL 中建库并导入 doc/db/tables_xxl_job.sql（必须为 3.5.0 结构）
 # 本文件中的相对路径，均相对于本文件所在目录，与执行命令时的当前目录无关
 # 默认 JVM 参数和容器内存上限按小内存服务器收紧，均可在 .env 中覆盖
-# 宝塔部署：把整个仓库上传到服务器（如 /www/wwwroot/xxl-job），先执行 mvn -DskipTests package 生成 jar，
-# 再在本目录执行 docker compose up -d --build；本地首次运行需先 docker network create baota_net
+# 宝塔部署：把本目录（docker-compose.yml + .env + Dockerfile）与打包好的 jar 一起上传到服务器任意目录，
+# 在该目录执行 docker compose up -d --build；本地首次运行需先 docker network create baota_net
 
 name: xxl-job
 
 services:
   xxl-job-admin:
-    # 使用 ../xxl-job-admin 下的 Dockerfile，jar 取自其 target 目录（需先本地打包）
+    # 使用同目录 Dockerfile；jar 与本文件同目录，文件名由 .env 的 XXL_JOB_JAR_FILE 指定
     build:
-      context: ../xxl-job-admin
+      context: .
       dockerfile: Dockerfile
+      args:
+        JAR_FILE: ${XXL_JOB_JAR_FILE:-xxl-job-admin-*.jar}
     image: ${XXL_JOB_ADMIN_IMAGE:-full-xxl-job-admin:3.5.0}
     container_name: xxl-job-admin
     restart: unless-stopped
