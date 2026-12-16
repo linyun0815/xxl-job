@@ -8,7 +8,7 @@ ARG JAR_FILE=xxl-job-admin-*.jar
 ENV PARAMS=""
 
 # default jvm options, compose overrides with JAVA_OPTS
-ENV JAVA_OPTS="-Xms96m -Xmx192m -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -XX:+UseCompactObjectHeaders -XX:+ExitOnOutOfMemoryError -Duser.timezone=Asia/Shanghai"
+ENV JAVA_OPTS="-Xms64m -Xmx192m -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:+UseCompactObjectHeaders -XX:+ExitOnOutOfMemoryError -Duser.timezone=Asia/Shanghai"
 
 # set timezone
 ENV TZ=PRC

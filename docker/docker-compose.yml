@@ -2,7 +2,7 @@
 # MySQL、Nginx 复用服务器上已部署的服务，本编排不启动内置中间件
 # 部署前需在 MySQL 中建库并导入 doc/db/tables_xxl_job.sql（必须为 3.5.0 结构）
 # 本文件中的相对路径，均相对于本文件所在目录，与执行命令时的当前目录无关
-# 默认 JVM 参数和容器内存上限按小内存服务器收紧，均可在 .env 中覆盖
+# 默认 JVM 参数、内存上限与 swap 策略按小内存服务器收紧，均可在 .env 中覆盖
 # 宝塔部署：把本目录（docker-compose.yml + .env + Dockerfile）与打包好的 jar 一起上传到服务器任意目录，
 # 在该目录执行 docker compose up -d --build；本地首次运行需先 docker network create baota_net
 
@@ -24,39 +24,42 @@ services:
     # 镜像 Dockerfile 的 ENTRYPOINT 已用 exec 接管信号并支持 LOG_HOME，这里不再覆盖
     environment:
       TZ: Asia/Shanghai
-      # 堆 96~192m；非堆各项均设上限，容器常驻内存目标 300m 左右
-      JAVA_OPTS: ${XXL_JOB_JAVA_OPTS:--Xms96m -Xmx192m -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -XX:+UseCompactObjectHeaders -XX:+ExitOnOutOfMemoryError -Duser.timezone=Asia/Shanghai}
+      # 堆 64~192m；非堆各项均设上限；配合 mem_limit 192m + swap 降低常驻物理内存
+      JAVA_OPTS: ${XXL_JOB_JAVA_OPTS:--Xms64m -Xmx192m -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:+UseCompactObjectHeaders -XX:+ExitOnOutOfMemoryError -Duser.timezone=Asia/Shanghai}
       # 复用服务器已有 MySQL；连接池、触发线程池、Tomcat 线程数按小内存收紧
       PARAMS: >-
         --spring.datasource.url=jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PORT:-3306}/${MYSQL_DATABASE:-xxl-job}?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
         --spring.datasource.username=${XXL_JOB_DB_USER:-xxl_job}
         --spring.datasource.password=${XXL_JOB_DB_PASSWORD}
-        --spring.datasource.hikari.minimum-idle=2
+        --spring.datasource.hikari.minimum-idle=1
         --spring.datasource.hikari.maximum-pool-size=5
         --spring.datasource.hikari.connection-timeout=5000
         --server.servlet.context-path=${XXL_JOB_ADMIN_CONTEXT_PATH:-/}
-        --xxl.job.triggerpool.fast.max=50
-        --xxl.job.triggerpool.slow.max=30
+        --xxl.job.triggerpool.fast.max=20
+        --xxl.job.triggerpool.slow.max=10
         --xxl.job.triggerpool.fast.queue-size=500
         --xxl.job.triggerpool.slow.queue-size=500
         --xxl.job.logretentiondays=${XXL_JOB_LOG_RETENTION_DAYS:-7}
-        --server.tomcat.threads.max=20
-        --server.tomcat.threads.min-spare=2
+        --server.tomcat.threads.max=10
+        --server.tomcat.threads.min-spare=1
         --server.tomcat.accept-count=50
         --server.tomcat.max-connections=100
-    # 容器上限 384m：超出时只影响本容器，不会把宿主机拖入 swap/OOM
-    mem_limit: ${XXL_JOB_MEM_LIMIT:-384m}
-    memswap_limit: ${XXL_JOB_MEM_LIMIT:-384m}
+    # 物理内存硬上限 192m；优先换出到 swap（内存+swap 总上限 1g，最多约 832m 可换出）
+    mem_limit: ${XXL_JOB_MEM_LIMIT:-192m}
+    mem_reservation: ${XXL_JOB_MEM_RESERVATION:-128m}
+    memswap_limit: ${XXL_JOB_MEMSWAP_LIMIT:-1g}
+    mem_swappiness: ${XXL_JOB_MEM_SWAPPINESS:-100}
     ports:
       # 只绑定回环地址，由宿主机 Nginx 反向代理；不直接对公网暴露
       - "127.0.0.1:${XXL_JOB_PORT:-9090}:8080"
     volumes:
-      # 调度日志落宿主机，避免长期运行撑大容器可写层
+      # 调度日志落宿主机，避免长期运行撑大容器可写层；logback 已限制 7 天/100MB
       - ./applogs:/data/applogs
     logging:
-      driver: json-file
+      # local 驱动默认压缩，单容器日志总量上限约 10MB
+      driver: local
       options:
-        max-size: "10m"
+        max-size: "5m"
         max-file: "2"
 
 networks:
