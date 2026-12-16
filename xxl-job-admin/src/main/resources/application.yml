@@ -59,7 +59,7 @@ spring:
       validation-timeout: 1000
 
     ### xxl-job, datasource
-    url: "jdbc:mysql://81.71.14.200:13306/xxl_job?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
+    url: "jdbc:mysql://81.71.14.200:13306/xxl-job?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
     username: root
     password: Shy16607738141#
     driver-class-name: com.mysql.cj.jdbc.Driver
