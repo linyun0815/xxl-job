@@ -2,8 +2,8 @@
 -- XXL-JOB
 -- Copyright (c) 2015-present, xuxueli.
 
-CREATE DATABASE IF NOT EXISTS `xxl_job` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `xxl_job`;
+CREATE DATABASE IF NOT EXISTS `xxl-job` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `xxl-job`;
 
 -- ================== job group and registry ==================
 
